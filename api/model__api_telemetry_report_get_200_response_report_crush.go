@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -39,6 +38,7 @@ type ApiTelemetryReportGet200ResponseReportCrush struct {
 	// 
 	NumWeightSets int32 `json:"num_weight_sets"`
 	Tunables ApiTelemetryReportGet200ResponseReportCrushTunables `json:"tunables"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportCrush ApiTelemetryReportGet200ResponseReportCrush
@@ -356,6 +356,11 @@ func (o ApiTelemetryReportGet200ResponseReportCrush) ToMap() (map[string]interfa
 	toSerialize["num_types"] = o.NumTypes
 	toSerialize["num_weight_sets"] = o.NumWeightSets
 	toSerialize["tunables"] = o.Tunables
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -393,15 +398,30 @@ func (o *ApiTelemetryReportGet200ResponseReportCrush) UnmarshalJSON(data []byte)
 
 	varApiTelemetryReportGet200ResponseReportCrush := _ApiTelemetryReportGet200ResponseReportCrush{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportCrush)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportCrush)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportCrush(varApiTelemetryReportGet200ResponseReportCrush)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bucket_algs")
+		delete(additionalProperties, "bucket_sizes")
+		delete(additionalProperties, "bucket_types")
+		delete(additionalProperties, "compat_weight_set")
+		delete(additionalProperties, "device_classes")
+		delete(additionalProperties, "num_buckets")
+		delete(additionalProperties, "num_devices")
+		delete(additionalProperties, "num_rules")
+		delete(additionalProperties, "num_types")
+		delete(additionalProperties, "num_weight_sets")
+		delete(additionalProperties, "tunables")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

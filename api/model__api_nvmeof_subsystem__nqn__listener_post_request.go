@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiNvmeofSubsystemNqnListenerPostRequest struct {
 	Traddr string `json:"traddr"`
 	// NVMeoF transport service port
 	Trsvcid *int32 `json:"trsvcid,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNvmeofSubsystemNqnListenerPostRequest ApiNvmeofSubsystemNqnListenerPostRequest
@@ -227,6 +227,11 @@ func (o ApiNvmeofSubsystemNqnListenerPostRequest) ToMap() (map[string]interface{
 	if !IsNil(o.Trsvcid) {
 		toSerialize["trsvcid"] = o.Trsvcid
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -255,15 +260,24 @@ func (o *ApiNvmeofSubsystemNqnListenerPostRequest) UnmarshalJSON(data []byte) (e
 
 	varApiNvmeofSubsystemNqnListenerPostRequest := _ApiNvmeofSubsystemNqnListenerPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNvmeofSubsystemNqnListenerPostRequest)
+	err = json.Unmarshal(data, &varApiNvmeofSubsystemNqnListenerPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNvmeofSubsystemNqnListenerPostRequest(varApiNvmeofSubsystemNqnListenerPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "adrfam")
+		delete(additionalProperties, "gw_group")
+		delete(additionalProperties, "host_name")
+		delete(additionalProperties, "traddr")
+		delete(additionalProperties, "trsvcid")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

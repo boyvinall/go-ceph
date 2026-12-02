@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type ApiCrushRuleGet200Response struct {
 	Steps []map[string]interface{} `json:"steps"`
 	// Type of Rule
 	Type int32 `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCrushRuleGet200Response ApiCrushRuleGet200Response
@@ -248,6 +248,11 @@ func (o ApiCrushRuleGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["ruleset"] = o.Ruleset
 	toSerialize["steps"] = o.Steps
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -281,15 +286,26 @@ func (o *ApiCrushRuleGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCrushRuleGet200Response := _ApiCrushRuleGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCrushRuleGet200Response)
+	err = json.Unmarshal(data, &varApiCrushRuleGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCrushRuleGet200Response(varApiCrushRuleGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "max_size")
+		delete(additionalProperties, "min_size")
+		delete(additionalProperties, "rule_id")
+		delete(additionalProperties, "rule_name")
+		delete(additionalProperties, "ruleset")
+		delete(additionalProperties, "steps")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

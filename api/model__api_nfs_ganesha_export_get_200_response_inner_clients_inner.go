@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiNfsGaneshaExportGet200ResponseInnerClientsInner struct {
 	Addresses []string `json:"addresses"`
 	// Client squash policy
 	Squash string `json:"squash"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNfsGaneshaExportGet200ResponseInnerClientsInner ApiNfsGaneshaExportGet200ResponseInnerClientsInner
@@ -136,6 +136,11 @@ func (o ApiNfsGaneshaExportGet200ResponseInnerClientsInner) ToMap() (map[string]
 	toSerialize["access_type"] = o.AccessType
 	toSerialize["addresses"] = o.Addresses
 	toSerialize["squash"] = o.Squash
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiNfsGaneshaExportGet200ResponseInnerClientsInner) UnmarshalJSON(data 
 
 	varApiNfsGaneshaExportGet200ResponseInnerClientsInner := _ApiNfsGaneshaExportGet200ResponseInnerClientsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNfsGaneshaExportGet200ResponseInnerClientsInner)
+	err = json.Unmarshal(data, &varApiNfsGaneshaExportGet200ResponseInnerClientsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNfsGaneshaExportGet200ResponseInnerClientsInner(varApiNfsGaneshaExportGet200ResponseInnerClientsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_type")
+		delete(additionalProperties, "addresses")
+		delete(additionalProperties, "squash")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

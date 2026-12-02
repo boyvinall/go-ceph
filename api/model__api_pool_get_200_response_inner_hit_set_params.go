@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiPoolGet200ResponseInnerHitSetParams{}
 type ApiPoolGet200ResponseInnerHitSetParams struct {
 	// 
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiPoolGet200ResponseInnerHitSetParams ApiPoolGet200ResponseInnerHitSetParams
@@ -80,6 +80,11 @@ func (o ApiPoolGet200ResponseInnerHitSetParams) MarshalJSON() ([]byte, error) {
 func (o ApiPoolGet200ResponseInnerHitSetParams) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiPoolGet200ResponseInnerHitSetParams) UnmarshalJSON(data []byte) (err
 
 	varApiPoolGet200ResponseInnerHitSetParams := _ApiPoolGet200ResponseInnerHitSetParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiPoolGet200ResponseInnerHitSetParams)
+	err = json.Unmarshal(data, &varApiPoolGet200ResponseInnerHitSetParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiPoolGet200ResponseInnerHitSetParams(varApiPoolGet200ResponseInnerHitSetParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

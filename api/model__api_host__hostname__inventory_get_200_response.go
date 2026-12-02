@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiHostHostnameInventoryGet200Response struct {
 	Labels []string `json:"labels"`
 	// Hostname
 	Name string `json:"name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200Response ApiHostHostnameInventoryGet200Response
@@ -164,6 +164,11 @@ func (o ApiHostHostnameInventoryGet200Response) ToMap() (map[string]interface{},
 	toSerialize["devices"] = o.Devices
 	toSerialize["labels"] = o.Labels
 	toSerialize["name"] = o.Name
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiHostHostnameInventoryGet200Response) UnmarshalJSON(data []byte) (err
 
 	varApiHostHostnameInventoryGet200Response := _ApiHostHostnameInventoryGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200Response)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200Response(varApiHostHostnameInventoryGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addr")
+		delete(additionalProperties, "devices")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

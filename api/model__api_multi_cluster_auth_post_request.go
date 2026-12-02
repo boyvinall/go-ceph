@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiMultiClusterAuthPostRequest struct {
 	Ttl *string `json:"ttl,omitempty"`
 	Url string `json:"url"`
 	Username string `json:"username"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMultiClusterAuthPostRequest ApiMultiClusterAuthPostRequest
@@ -317,6 +317,11 @@ func (o ApiMultiClusterAuthPostRequest) ToMap() (map[string]interface{}, error) 
 	}
 	toSerialize["url"] = o.Url
 	toSerialize["username"] = o.Username
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -346,15 +351,27 @@ func (o *ApiMultiClusterAuthPostRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varApiMultiClusterAuthPostRequest := _ApiMultiClusterAuthPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMultiClusterAuthPostRequest)
+	err = json.Unmarshal(data, &varApiMultiClusterAuthPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMultiClusterAuthPostRequest(varApiMultiClusterAuthPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cluster_alias")
+		delete(additionalProperties, "hub_url")
+		delete(additionalProperties, "password")
+		delete(additionalProperties, "ssl_certificate")
+		delete(additionalProperties, "ssl_verify")
+		delete(additionalProperties, "ttl")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "username")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

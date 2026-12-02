@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiClusterConfPostRequest{}
 type ApiClusterConfPostRequest struct {
 	Name string `json:"name"`
 	Value string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiClusterConfPostRequest ApiClusterConfPostRequest
@@ -106,6 +106,11 @@ func (o ApiClusterConfPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiClusterConfPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiClusterConfPostRequest := _ApiClusterConfPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiClusterConfPostRequest)
+	err = json.Unmarshal(data, &varApiClusterConfPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiClusterConfPostRequest(varApiClusterConfPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -42,6 +41,7 @@ type ApiMonitorGet200ResponseMonStatus struct {
 	State string `json:"state"`
 	// 
 	SyncProvider []string `json:"sync_provider"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMonitorGet200ResponseMonStatus ApiMonitorGet200ResponseMonStatus
@@ -385,6 +385,11 @@ func (o ApiMonitorGet200ResponseMonStatus) ToMap() (map[string]interface{}, erro
 	toSerialize["rank"] = o.Rank
 	toSerialize["state"] = o.State
 	toSerialize["sync_provider"] = o.SyncProvider
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -423,15 +428,31 @@ func (o *ApiMonitorGet200ResponseMonStatus) UnmarshalJSON(data []byte) (err erro
 
 	varApiMonitorGet200ResponseMonStatus := _ApiMonitorGet200ResponseMonStatus{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMonitorGet200ResponseMonStatus)
+	err = json.Unmarshal(data, &varApiMonitorGet200ResponseMonStatus)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMonitorGet200ResponseMonStatus(varApiMonitorGet200ResponseMonStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "election_epoch")
+		delete(additionalProperties, "extra_probe_peers")
+		delete(additionalProperties, "feature_map")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "monmap")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "outside_quorum")
+		delete(additionalProperties, "quorum")
+		delete(additionalProperties, "quorum_age")
+		delete(additionalProperties, "rank")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "sync_provider")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

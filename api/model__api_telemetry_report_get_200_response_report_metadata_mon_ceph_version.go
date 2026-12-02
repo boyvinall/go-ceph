@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadataMonCephVer
 type ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion struct {
 	// 
 	CephVersion16003151Gf202994fcf int32 `json:"ceph version 16.0.0-3151-gf202994fcf"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion
@@ -80,6 +80,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion) MarshalJSO
 func (o ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["ceph version 16.0.0-3151-gf202994fcf"] = o.CephVersion16003151Gf202994fcf
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion) Unmarshal
 
 	varApiTelemetryReportGet200ResponseReportMetadataMonCephVersion := _ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataMonCephVersion)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataMonCephVersion)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataMonCephVersion(varApiTelemetryReportGet200ResponseReportMetadataMonCephVersion)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ceph version 16.0.0-3151-gf202994fcf")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiAuthPostRequest struct {
 	Ttl *int32 `json:"ttl,omitempty"`
 	// Username
 	Username string `json:"username"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiAuthPostRequest ApiAuthPostRequest
@@ -145,6 +145,11 @@ func (o ApiAuthPostRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["ttl"] = o.Ttl
 	}
 	toSerialize["username"] = o.Username
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -173,15 +178,22 @@ func (o *ApiAuthPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiAuthPostRequest := _ApiAuthPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiAuthPostRequest)
+	err = json.Unmarshal(data, &varApiAuthPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiAuthPostRequest(varApiAuthPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "password")
+		delete(additionalProperties, "ttl")
+		delete(additionalProperties, "username")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

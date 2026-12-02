@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type ApiNvmeofSubsystemNqnNamespacePostRequest struct {
 	RbdPool *string `json:"rbd_pool,omitempty"`
 	// RBD image size
 	Size *int32 `json:"size,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNvmeofSubsystemNqnNamespacePostRequest ApiNvmeofSubsystemNqnNamespacePostRequest
@@ -318,6 +318,11 @@ func (o ApiNvmeofSubsystemNqnNamespacePostRequest) ToMap() (map[string]interface
 	if !IsNil(o.Size) {
 		toSerialize["size"] = o.Size
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -345,15 +350,26 @@ func (o *ApiNvmeofSubsystemNqnNamespacePostRequest) UnmarshalJSON(data []byte) (
 
 	varApiNvmeofSubsystemNqnNamespacePostRequest := _ApiNvmeofSubsystemNqnNamespacePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNvmeofSubsystemNqnNamespacePostRequest)
+	err = json.Unmarshal(data, &varApiNvmeofSubsystemNqnNamespacePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNvmeofSubsystemNqnNamespacePostRequest(varApiNvmeofSubsystemNqnNamespacePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "block_size")
+		delete(additionalProperties, "create_image")
+		delete(additionalProperties, "gw_group")
+		delete(additionalProperties, "load_balancing_group")
+		delete(additionalProperties, "rbd_image_name")
+		delete(additionalProperties, "rbd_pool")
+		delete(additionalProperties, "size")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

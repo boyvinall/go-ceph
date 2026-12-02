@@ -22,7 +22,10 @@ type ApiRgwRolesPostRequest struct {
 	RoleAssumePolicyDoc *string `json:"role_assume_policy_doc,omitempty"`
 	RoleName *string `json:"role_name,omitempty"`
 	RolePath *string `json:"role_path,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwRolesPostRequest ApiRgwRolesPostRequest
 
 // NewApiRgwRolesPostRequest instantiates a new ApiRgwRolesPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -168,7 +171,35 @@ func (o ApiRgwRolesPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RolePath) {
 		toSerialize["role_path"] = o.RolePath
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwRolesPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwRolesPostRequest := _ApiRgwRolesPostRequest{}
+
+	err = json.Unmarshal(data, &varApiRgwRolesPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwRolesPostRequest(varApiRgwRolesPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "role_assume_policy_doc")
+		delete(additionalProperties, "role_name")
+		delete(additionalProperties, "role_path")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwRolesPostRequest struct {

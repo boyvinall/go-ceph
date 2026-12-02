@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiNfsGaneshaExportGet200ResponseInnerFsal struct {
 	SecLabelXattr *string `json:"sec_label_xattr,omitempty"`
 	// User id
 	UserId *string `json:"user_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNfsGaneshaExportGet200ResponseInnerFsal ApiNfsGaneshaExportGet200ResponseInnerFsal
@@ -191,6 +191,11 @@ func (o ApiNfsGaneshaExportGet200ResponseInnerFsal) ToMap() (map[string]interfac
 	if !IsNil(o.UserId) {
 		toSerialize["user_id"] = o.UserId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,23 @@ func (o *ApiNfsGaneshaExportGet200ResponseInnerFsal) UnmarshalJSON(data []byte) 
 
 	varApiNfsGaneshaExportGet200ResponseInnerFsal := _ApiNfsGaneshaExportGet200ResponseInnerFsal{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNfsGaneshaExportGet200ResponseInnerFsal)
+	err = json.Unmarshal(data, &varApiNfsGaneshaExportGet200ResponseInnerFsal)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNfsGaneshaExportGet200ResponseInnerFsal(varApiNfsGaneshaExportGet200ResponseInnerFsal)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fs_name")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "sec_label_xattr")
+		delete(additionalProperties, "user_id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

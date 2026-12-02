@@ -33,7 +33,10 @@ type ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest struct {
 	RwMbytesPerSecond *int32 `json:"rw_mbytes_per_second,omitempty"`
 	// Write MB/s
 	WMbytesPerSecond *int32 `json:"w_mbytes_per_second,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest
 
 // NewApiNvmeofSubsystemNqnNamespaceNsidPatchRequest instantiates a new ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -307,7 +310,39 @@ func (o ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest) ToMap() (map[string]inte
 	if !IsNil(o.WMbytesPerSecond) {
 		toSerialize["w_mbytes_per_second"] = o.WMbytesPerSecond
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiNvmeofSubsystemNqnNamespaceNsidPatchRequest := _ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest{}
+
+	err = json.Unmarshal(data, &varApiNvmeofSubsystemNqnNamespaceNsidPatchRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiNvmeofSubsystemNqnNamespaceNsidPatchRequest(varApiNvmeofSubsystemNqnNamespaceNsidPatchRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "gw_group")
+		delete(additionalProperties, "load_balancing_group")
+		delete(additionalProperties, "r_mbytes_per_second")
+		delete(additionalProperties, "rbd_image_size")
+		delete(additionalProperties, "rw_ios_per_second")
+		delete(additionalProperties, "rw_mbytes_per_second")
+		delete(additionalProperties, "w_mbytes_per_second")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiNvmeofSubsystemNqnNamespaceNsidPatchRequest struct {

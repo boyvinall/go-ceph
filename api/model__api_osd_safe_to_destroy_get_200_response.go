@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiOsdSafeToDestroyGet200Response struct {
 	SafeToDestroy []string `json:"safe_to_destroy"`
 	// Stored Pool groups in Osd
 	StoredPgs []string `json:"stored_pgs"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdSafeToDestroyGet200Response ApiOsdSafeToDestroyGet200Response
@@ -192,6 +192,11 @@ func (o ApiOsdSafeToDestroyGet200Response) ToMap() (map[string]interface{}, erro
 	toSerialize["missing_stats"] = o.MissingStats
 	toSerialize["safe_to_destroy"] = o.SafeToDestroy
 	toSerialize["stored_pgs"] = o.StoredPgs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *ApiOsdSafeToDestroyGet200Response) UnmarshalJSON(data []byte) (err erro
 
 	varApiOsdSafeToDestroyGet200Response := _ApiOsdSafeToDestroyGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdSafeToDestroyGet200Response)
+	err = json.Unmarshal(data, &varApiOsdSafeToDestroyGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdSafeToDestroyGet200Response(varApiOsdSafeToDestroyGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "active")
+		delete(additionalProperties, "is_safe_to_destroy")
+		delete(additionalProperties, "missing_stats")
+		delete(additionalProperties, "safe_to_destroy")
+		delete(additionalProperties, "stored_pgs")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -10,7 +10,7 @@ update-openapi:
 
 .PHONY: generate
 generate: clean-generated
-	docker run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:latest-release generate \
+	docker run --rm -v "${PWD}:/local" openapitools/openapi-generator-cli:v7.9.0 generate \
 		-i /local/openapi.yaml \
 		-g go \
 		-o /local/api \
@@ -21,6 +21,7 @@ generate: clean-generated
 		--package-name ceph \
 		-t /local/templates \
 		--additional-properties=withGoMod=false \
+		--additional-properties=disallowAdditionalPropertiesIfNotPresent=false \
 		--additional-properties=packageVersion=${VERSION} \
 		--additional-properties=httpUserAgent=boyvinall/go-ceph/${VERSION} \
 		--additional-properties=apiURL=https://ceph.example.com

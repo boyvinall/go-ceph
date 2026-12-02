@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiCephfsFsIdQuotaGet200Response struct {
 	MaxBytes int32 `json:"max_bytes"`
 	// 
 	MaxFiles int32 `json:"max_files"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdQuotaGet200Response ApiCephfsFsIdQuotaGet200Response
@@ -108,6 +108,11 @@ func (o ApiCephfsFsIdQuotaGet200Response) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["max_bytes"] = o.MaxBytes
 	toSerialize["max_files"] = o.MaxFiles
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiCephfsFsIdQuotaGet200Response) UnmarshalJSON(data []byte) (err error
 
 	varApiCephfsFsIdQuotaGet200Response := _ApiCephfsFsIdQuotaGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdQuotaGet200Response)
+	err = json.Unmarshal(data, &varApiCephfsFsIdQuotaGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdQuotaGet200Response(varApiCephfsFsIdQuotaGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "max_bytes")
+		delete(additionalProperties, "max_files")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

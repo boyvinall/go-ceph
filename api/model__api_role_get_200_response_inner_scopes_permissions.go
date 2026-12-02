@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiRoleGet200ResponseInnerScopesPermissions{}
 type ApiRoleGet200ResponseInnerScopesPermissions struct {
 	// 
 	Cephfs []string `json:"cephfs"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRoleGet200ResponseInnerScopesPermissions ApiRoleGet200ResponseInnerScopesPermissions
@@ -80,6 +80,11 @@ func (o ApiRoleGet200ResponseInnerScopesPermissions) MarshalJSON() ([]byte, erro
 func (o ApiRoleGet200ResponseInnerScopesPermissions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["cephfs"] = o.Cephfs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiRoleGet200ResponseInnerScopesPermissions) UnmarshalJSON(data []byte)
 
 	varApiRoleGet200ResponseInnerScopesPermissions := _ApiRoleGet200ResponseInnerScopesPermissions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRoleGet200ResponseInnerScopesPermissions)
+	err = json.Unmarshal(data, &varApiRoleGet200ResponseInnerScopesPermissions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRoleGet200ResponseInnerScopesPermissions(varApiRoleGet200ResponseInnerScopesPermissions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cephfs")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -36,6 +35,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData struct {
 	SerialNum string `json:"serialNum"`
 	// 
 	Transport string `json:"transport"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData
@@ -275,6 +275,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData) ToMap() (map[
 	toSerialize["rpm"] = o.Rpm
 	toSerialize["serialNum"] = o.SerialNum
 	toSerialize["transport"] = o.Transport
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -309,15 +314,27 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData) UnmarshalJSO
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData := _ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData(varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "errors")
+		delete(additionalProperties, "health")
+		delete(additionalProperties, "ledSupport")
+		delete(additionalProperties, "linkSpeed")
+		delete(additionalProperties, "mediaType")
+		delete(additionalProperties, "rpm")
+		delete(additionalProperties, "serialNum")
+		delete(additionalProperties, "transport")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

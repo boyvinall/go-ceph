@@ -25,7 +25,10 @@ type ApiRgwUserUidPutRequest struct {
 	MaxBuckets *string `json:"max_buckets,omitempty"`
 	Suspended *string `json:"suspended,omitempty"`
 	System *string `json:"system,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwUserUidPutRequest ApiRgwUserUidPutRequest
 
 // NewApiRgwUserUidPutRequest instantiates a new ApiRgwUserUidPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -264,7 +267,38 @@ func (o ApiRgwUserUidPutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.System) {
 		toSerialize["system"] = o.System
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwUserUidPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwUserUidPutRequest := _ApiRgwUserUidPutRequest{}
+
+	err = json.Unmarshal(data, &varApiRgwUserUidPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwUserUidPutRequest(varApiRgwUserUidPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "display_name")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "max_buckets")
+		delete(additionalProperties, "suspended")
+		delete(additionalProperties, "system")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwUserUidPutRequest struct {

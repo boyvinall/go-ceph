@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiRgwZoneCreateSystemUserPutRequest{}
 type ApiRgwZoneCreateSystemUserPutRequest struct {
 	UserName string `json:"userName"`
 	ZoneName string `json:"zoneName"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwZoneCreateSystemUserPutRequest ApiRgwZoneCreateSystemUserPutRequest
@@ -106,6 +106,11 @@ func (o ApiRgwZoneCreateSystemUserPutRequest) ToMap() (map[string]interface{}, e
 	toSerialize := map[string]interface{}{}
 	toSerialize["userName"] = o.UserName
 	toSerialize["zoneName"] = o.ZoneName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiRgwZoneCreateSystemUserPutRequest) UnmarshalJSON(data []byte) (err e
 
 	varApiRgwZoneCreateSystemUserPutRequest := _ApiRgwZoneCreateSystemUserPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwZoneCreateSystemUserPutRequest)
+	err = json.Unmarshal(data, &varApiRgwZoneCreateSystemUserPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwZoneCreateSystemUserPutRequest(varApiRgwZoneCreateSystemUserPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "userName")
+		delete(additionalProperties, "zoneName")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

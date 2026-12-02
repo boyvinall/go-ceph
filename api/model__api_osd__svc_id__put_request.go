@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiOsdSvcIdPutRequest{}
 // ApiOsdSvcIdPutRequest struct for ApiOsdSvcIdPutRequest
 type ApiOsdSvcIdPutRequest struct {
 	DeviceClass string `json:"device_class"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdSvcIdPutRequest ApiOsdSvcIdPutRequest
@@ -79,6 +79,11 @@ func (o ApiOsdSvcIdPutRequest) MarshalJSON() ([]byte, error) {
 func (o ApiOsdSvcIdPutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["device_class"] = o.DeviceClass
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiOsdSvcIdPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiOsdSvcIdPutRequest := _ApiOsdSvcIdPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdSvcIdPutRequest)
+	err = json.Unmarshal(data, &varApiOsdSvcIdPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdSvcIdPutRequest(varApiOsdSvcIdPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "device_class")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -27,7 +27,10 @@ type ApiIscsiDiscoveryauthGet200ResponseInner struct {
 	Password *string `json:"password,omitempty"`
 	// username
 	User *string `json:"user,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiIscsiDiscoveryauthGet200ResponseInner ApiIscsiDiscoveryauthGet200ResponseInner
 
 // NewApiIscsiDiscoveryauthGet200ResponseInner instantiates a new ApiIscsiDiscoveryauthGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o ApiIscsiDiscoveryauthGet200ResponseInner) ToMap() (map[string]interface{
 	if !IsNil(o.User) {
 		toSerialize["user"] = o.User
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiIscsiDiscoveryauthGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiIscsiDiscoveryauthGet200ResponseInner := _ApiIscsiDiscoveryauthGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiIscsiDiscoveryauthGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiIscsiDiscoveryauthGet200ResponseInner(varApiIscsiDiscoveryauthGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mutual_password")
+		delete(additionalProperties, "mutual_user")
+		delete(additionalProperties, "password")
+		delete(additionalProperties, "user")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiIscsiDiscoveryauthGet200ResponseInner struct {

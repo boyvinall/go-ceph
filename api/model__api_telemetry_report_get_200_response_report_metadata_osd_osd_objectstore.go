@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObje
 type ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore struct {
 	// 
 	Bluestore int32 `json:"bluestore"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore
@@ -80,6 +80,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore) Marshal
 func (o ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["bluestore"] = o.Bluestore
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore) Unmars
 
 	varApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore := _ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore(varApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bluestore")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

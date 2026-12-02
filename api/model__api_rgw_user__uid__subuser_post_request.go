@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ApiRgwUserUidSubuserPostRequest struct {
 	KeyType *string `json:"key_type,omitempty"`
 	SecretKey *string `json:"secret_key,omitempty"`
 	Subuser string `json:"subuser"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwUserUidSubuserPostRequest ApiRgwUserUidSubuserPostRequest
@@ -294,6 +294,11 @@ func (o ApiRgwUserUidSubuserPostRequest) ToMap() (map[string]interface{}, error)
 		toSerialize["secret_key"] = o.SecretKey
 	}
 	toSerialize["subuser"] = o.Subuser
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -322,15 +327,26 @@ func (o *ApiRgwUserUidSubuserPostRequest) UnmarshalJSON(data []byte) (err error)
 
 	varApiRgwUserUidSubuserPostRequest := _ApiRgwUserUidSubuserPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwUserUidSubuserPostRequest)
+	err = json.Unmarshal(data, &varApiRgwUserUidSubuserPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwUserUidSubuserPostRequest(varApiRgwUserUidSubuserPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access")
+		delete(additionalProperties, "access_key")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "generate_secret")
+		delete(additionalProperties, "key_type")
+		delete(additionalProperties, "secret_key")
+		delete(additionalProperties, "subuser")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

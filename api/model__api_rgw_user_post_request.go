@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiRgwUserPostRequest struct {
 	Suspended *string `json:"suspended,omitempty"`
 	System *string `json:"system,omitempty"`
 	Uid string `json:"uid"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwUserPostRequest ApiRgwUserPostRequest
@@ -394,6 +394,11 @@ func (o ApiRgwUserPostRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["system"] = o.System
 	}
 	toSerialize["uid"] = o.Uid
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -422,15 +427,29 @@ func (o *ApiRgwUserPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwUserPostRequest := _ApiRgwUserPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwUserPostRequest)
+	err = json.Unmarshal(data, &varApiRgwUserPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwUserPostRequest(varApiRgwUserPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_key")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "display_name")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "generate_key")
+		delete(additionalProperties, "max_buckets")
+		delete(additionalProperties, "secret_key")
+		delete(additionalProperties, "suspended")
+		delete(additionalProperties, "system")
+		delete(additionalProperties, "uid")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

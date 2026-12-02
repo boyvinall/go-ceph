@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiCrushRulePostRequest struct {
 	PoolType *string `json:"pool_type,omitempty"`
 	Profile *string `json:"profile,omitempty"`
 	Root *string `json:"root,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCrushRulePostRequest ApiCrushRulePostRequest
@@ -254,6 +254,11 @@ func (o ApiCrushRulePostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Root) {
 		toSerialize["root"] = o.Root
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -282,15 +287,25 @@ func (o *ApiCrushRulePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCrushRulePostRequest := _ApiCrushRulePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCrushRulePostRequest)
+	err = json.Unmarshal(data, &varApiCrushRulePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCrushRulePostRequest(varApiCrushRulePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "device_class")
+		delete(additionalProperties, "failure_domain")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "pool_type")
+		delete(additionalProperties, "profile")
+		delete(additionalProperties, "root")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

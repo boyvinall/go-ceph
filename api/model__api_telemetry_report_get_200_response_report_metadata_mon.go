@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiTelemetryReportGet200ResponseReportMetadataMon struct {
 	KernelDescription ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription `json:"kernel_description"`
 	KernelVersion ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion `json:"kernel_version"`
 	Os ApiTelemetryReportGet200ResponseReportMetadataMonOs `json:"os"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataMon ApiTelemetryReportGet200ResponseReportMetadataMon
@@ -268,6 +268,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataMon) ToMap() (map[string]i
 	toSerialize["kernel_description"] = o.KernelDescription
 	toSerialize["kernel_version"] = o.KernelVersion
 	toSerialize["os"] = o.Os
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -302,15 +307,27 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataMon) UnmarshalJSON(data [
 
 	varApiTelemetryReportGet200ResponseReportMetadataMon := _ApiTelemetryReportGet200ResponseReportMetadataMon{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataMon)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataMon)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataMon(varApiTelemetryReportGet200ResponseReportMetadataMon)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "arch")
+		delete(additionalProperties, "ceph_version")
+		delete(additionalProperties, "cpu")
+		delete(additionalProperties, "distro")
+		delete(additionalProperties, "distro_description")
+		delete(additionalProperties, "kernel_description")
+		delete(additionalProperties, "kernel_version")
+		delete(additionalProperties, "os")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

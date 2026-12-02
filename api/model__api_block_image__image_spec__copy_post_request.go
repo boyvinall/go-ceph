@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type ApiBlockImageImageSpecCopyPostRequest struct {
 	SnapshotName *string `json:"snapshot_name,omitempty"`
 	StripeCount *int32 `json:"stripe_count,omitempty"`
 	StripeUnit *string `json:"stripe_unit,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockImageImageSpecCopyPostRequest ApiBlockImageImageSpecCopyPostRequest
@@ -421,6 +421,11 @@ func (o ApiBlockImageImageSpecCopyPostRequest) ToMap() (map[string]interface{}, 
 	if !IsNil(o.StripeUnit) {
 		toSerialize["stripe_unit"] = o.StripeUnit
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -450,15 +455,30 @@ func (o *ApiBlockImageImageSpecCopyPostRequest) UnmarshalJSON(data []byte) (err 
 
 	varApiBlockImageImageSpecCopyPostRequest := _ApiBlockImageImageSpecCopyPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockImageImageSpecCopyPostRequest)
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecCopyPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockImageImageSpecCopyPostRequest(varApiBlockImageImageSpecCopyPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "data_pool")
+		delete(additionalProperties, "dest_image_name")
+		delete(additionalProperties, "dest_namespace")
+		delete(additionalProperties, "dest_pool_name")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "obj_size")
+		delete(additionalProperties, "snapshot_name")
+		delete(additionalProperties, "stripe_count")
+		delete(additionalProperties, "stripe_unit")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

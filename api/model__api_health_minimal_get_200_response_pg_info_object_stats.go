@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiHealthMinimalGet200ResponsePgInfoObjectStats struct {
 	NumObjectsMisplaced int32 `json:"num_objects_misplaced"`
 	// 
 	NumObjectsUnfound int32 `json:"num_objects_unfound"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponsePgInfoObjectStats ApiHealthMinimalGet200ResponsePgInfoObjectStats
@@ -192,6 +192,11 @@ func (o ApiHealthMinimalGet200ResponsePgInfoObjectStats) ToMap() (map[string]int
 	toSerialize["num_objects_degraded"] = o.NumObjectsDegraded
 	toSerialize["num_objects_misplaced"] = o.NumObjectsMisplaced
 	toSerialize["num_objects_unfound"] = o.NumObjectsUnfound
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *ApiHealthMinimalGet200ResponsePgInfoObjectStats) UnmarshalJSON(data []b
 
 	varApiHealthMinimalGet200ResponsePgInfoObjectStats := _ApiHealthMinimalGet200ResponsePgInfoObjectStats{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponsePgInfoObjectStats)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponsePgInfoObjectStats)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponsePgInfoObjectStats(varApiHealthMinimalGet200ResponsePgInfoObjectStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "num_object_copies")
+		delete(additionalProperties, "num_objects")
+		delete(additionalProperties, "num_objects_degraded")
+		delete(additionalProperties, "num_objects_misplaced")
+		delete(additionalProperties, "num_objects_unfound")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -21,7 +21,10 @@ var _ MappedNullable = &ApiTelemetryPutRequest{}
 type ApiTelemetryPutRequest struct {
 	Enable *bool `json:"enable,omitempty"`
 	LicenseName *string `json:"license_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiTelemetryPutRequest ApiTelemetryPutRequest
 
 // NewApiTelemetryPutRequest instantiates a new ApiTelemetryPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o ApiTelemetryPutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LicenseName) {
 		toSerialize["license_name"] = o.LicenseName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiTelemetryPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiTelemetryPutRequest := _ApiTelemetryPutRequest{}
+
+	err = json.Unmarshal(data, &varApiTelemetryPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiTelemetryPutRequest(varApiTelemetryPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enable")
+		delete(additionalProperties, "license_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiTelemetryPutRequest struct {

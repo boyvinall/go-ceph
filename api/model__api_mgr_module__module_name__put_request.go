@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiMgrModuleModuleNamePutRequest{}
 // ApiMgrModuleModuleNamePutRequest struct for ApiMgrModuleModuleNamePutRequest
 type ApiMgrModuleModuleNamePutRequest struct {
 	Config string `json:"config"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMgrModuleModuleNamePutRequest ApiMgrModuleModuleNamePutRequest
@@ -79,6 +79,11 @@ func (o ApiMgrModuleModuleNamePutRequest) MarshalJSON() ([]byte, error) {
 func (o ApiMgrModuleModuleNamePutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["config"] = o.Config
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiMgrModuleModuleNamePutRequest) UnmarshalJSON(data []byte) (err error
 
 	varApiMgrModuleModuleNamePutRequest := _ApiMgrModuleModuleNamePutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMgrModuleModuleNamePutRequest)
+	err = json.Unmarshal(data, &varApiMgrModuleModuleNamePutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMgrModuleModuleNamePutRequest(varApiMgrModuleModuleNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "config")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

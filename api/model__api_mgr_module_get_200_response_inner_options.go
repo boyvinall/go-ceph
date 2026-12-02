@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiMgrModuleGet200ResponseInnerOptions{}
 // ApiMgrModuleGet200ResponseInnerOptions Module Options
 type ApiMgrModuleGet200ResponseInnerOptions struct {
 	OptionName ApiMgrModuleGet200ResponseInnerOptionsOptionName `json:"Option_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMgrModuleGet200ResponseInnerOptions ApiMgrModuleGet200ResponseInnerOptions
@@ -79,6 +79,11 @@ func (o ApiMgrModuleGet200ResponseInnerOptions) MarshalJSON() ([]byte, error) {
 func (o ApiMgrModuleGet200ResponseInnerOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["Option_name"] = o.OptionName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiMgrModuleGet200ResponseInnerOptions) UnmarshalJSON(data []byte) (err
 
 	varApiMgrModuleGet200ResponseInnerOptions := _ApiMgrModuleGet200ResponseInnerOptions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMgrModuleGet200ResponseInnerOptions)
+	err = json.Unmarshal(data, &varApiMgrModuleGet200ResponseInnerOptions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMgrModuleGet200ResponseInnerOptions(varApiMgrModuleGet200ResponseInnerOptions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "Option_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

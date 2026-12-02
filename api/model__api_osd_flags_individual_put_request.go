@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ApiOsdFlagsIndividualPutRequest struct {
 	Flags ApiOsdFlagsIndividualPutRequestFlags `json:"flags"`
 	// List of OSD ids the flags should be applied to.
 	Ids []int32 `json:"ids"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdFlagsIndividualPutRequest ApiOsdFlagsIndividualPutRequest
@@ -107,6 +107,11 @@ func (o ApiOsdFlagsIndividualPutRequest) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["flags"] = o.Flags
 	toSerialize["ids"] = o.Ids
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ApiOsdFlagsIndividualPutRequest) UnmarshalJSON(data []byte) (err error)
 
 	varApiOsdFlagsIndividualPutRequest := _ApiOsdFlagsIndividualPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdFlagsIndividualPutRequest)
+	err = json.Unmarshal(data, &varApiOsdFlagsIndividualPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdFlagsIndividualPutRequest(varApiOsdFlagsIndividualPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "ids")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

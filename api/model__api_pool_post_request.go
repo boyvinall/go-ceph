@@ -20,7 +20,10 @@ var _ MappedNullable = &ApiPoolPostRequest{}
 // ApiPoolPostRequest struct for ApiPoolPostRequest
 type ApiPoolPostRequest struct {
 	Pool *string `json:"pool,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiPoolPostRequest ApiPoolPostRequest
 
 // NewApiPoolPostRequest instantiates a new ApiPoolPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -88,7 +91,33 @@ func (o ApiPoolPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Pool) {
 		toSerialize["pool"] = o.Pool
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiPoolPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiPoolPostRequest := _ApiPoolPostRequest{}
+
+	err = json.Unmarshal(data, &varApiPoolPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiPoolPostRequest(varApiPoolPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pool")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiPoolPostRequest struct {

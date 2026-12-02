@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiCephfsSnapshotScheduleFsPathActivatePostRequest struct {
 	Schedule string `json:"schedule"`
 	Start string `json:"start"`
 	Subvol *string `json:"subvol,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsSnapshotScheduleFsPathActivatePostRequest ApiCephfsSnapshotScheduleFsPathActivatePostRequest
@@ -178,6 +178,11 @@ func (o ApiCephfsSnapshotScheduleFsPathActivatePostRequest) ToMap() (map[string]
 	if !IsNil(o.Subvol) {
 		toSerialize["subvol"] = o.Subvol
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -206,15 +211,23 @@ func (o *ApiCephfsSnapshotScheduleFsPathActivatePostRequest) UnmarshalJSON(data 
 
 	varApiCephfsSnapshotScheduleFsPathActivatePostRequest := _ApiCephfsSnapshotScheduleFsPathActivatePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsSnapshotScheduleFsPathActivatePostRequest)
+	err = json.Unmarshal(data, &varApiCephfsSnapshotScheduleFsPathActivatePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsSnapshotScheduleFsPathActivatePostRequest(varApiCephfsSnapshotScheduleFsPathActivatePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "schedule")
+		delete(additionalProperties, "start")
+		delete(additionalProperties, "subvol")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -49,7 +49,10 @@ type ApiClusterConfFilterGet200ResponseInner struct {
 	Tags []string `json:"tags,omitempty"`
 	// Config option type
 	Type *string `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiClusterConfFilterGet200ResponseInner ApiClusterConfFilterGet200ResponseInner
 
 // NewApiClusterConfFilterGet200ResponseInner instantiates a new ApiClusterConfFilterGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -603,7 +606,47 @@ func (o ApiClusterConfFilterGet200ResponseInner) ToMap() (map[string]interface{}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiClusterConfFilterGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiClusterConfFilterGet200ResponseInner := _ApiClusterConfFilterGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiClusterConfFilterGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiClusterConfFilterGet200ResponseInner(varApiClusterConfFilterGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "can_update_at_runtime")
+		delete(additionalProperties, "daemon_default")
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "desc")
+		delete(additionalProperties, "enum_values")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "level")
+		delete(additionalProperties, "long_desc")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "see_also")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiClusterConfFilterGet200ResponseInner struct {

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -56,6 +55,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi struct {
 	SupportDiscard string `json:"support_discard"`
 	// 
 	Vendor string `json:"vendor"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi
@@ -555,6 +555,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi) ToMap() (map[s
 	toSerialize["size"] = o.Size
 	toSerialize["support_discard"] = o.SupportDiscard
 	toSerialize["vendor"] = o.Vendor
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -599,15 +604,37 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi) UnmarshalJSON
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi := _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi(varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "human_readable_size")
+		delete(additionalProperties, "locked")
+		delete(additionalProperties, "model")
+		delete(additionalProperties, "nr_requests")
+		delete(additionalProperties, "partitions")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "removable")
+		delete(additionalProperties, "rev")
+		delete(additionalProperties, "ro")
+		delete(additionalProperties, "rotational")
+		delete(additionalProperties, "sas_address")
+		delete(additionalProperties, "sas_device_handle")
+		delete(additionalProperties, "scheduler_mode")
+		delete(additionalProperties, "sectors")
+		delete(additionalProperties, "sectorsize")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "support_discard")
+		delete(additionalProperties, "vendor")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

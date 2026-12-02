@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiCephfsAuthPutRequest struct {
 	FsName string `json:"fs_name"`
 	// File System Identifier
 	RootSquash string `json:"root_squash"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsAuthPutRequest ApiCephfsAuthPutRequest
@@ -164,6 +164,11 @@ func (o ApiCephfsAuthPutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["client_id"] = o.ClientId
 	toSerialize["fs_name"] = o.FsName
 	toSerialize["root_squash"] = o.RootSquash
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiCephfsAuthPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCephfsAuthPutRequest := _ApiCephfsAuthPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsAuthPutRequest)
+	err = json.Unmarshal(data, &varApiCephfsAuthPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsAuthPutRequest(varApiCephfsAuthPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "caps")
+		delete(additionalProperties, "client_id")
+		delete(additionalProperties, "fs_name")
+		delete(additionalProperties, "root_squash")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

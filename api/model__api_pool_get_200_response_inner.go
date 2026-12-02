@@ -128,7 +128,10 @@ type ApiPoolGet200ResponseInner struct {
 	UseGmtHitset *bool `json:"use_gmt_hitset,omitempty"`
 	// 
 	WriteTier *int32 `json:"write_tier,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiPoolGet200ResponseInner ApiPoolGet200ResponseInner
 
 // NewApiPoolGet200ResponseInner instantiates a new ApiPoolGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -2117,7 +2120,88 @@ func (o ApiPoolGet200ResponseInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WriteTier) {
 		toSerialize["write_tier"] = o.WriteTier
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiPoolGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiPoolGet200ResponseInner := _ApiPoolGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiPoolGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiPoolGet200ResponseInner(varApiPoolGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "application_metadata")
+		delete(additionalProperties, "auid")
+		delete(additionalProperties, "cache_min_evict_age")
+		delete(additionalProperties, "cache_min_flush_age")
+		delete(additionalProperties, "cache_mode")
+		delete(additionalProperties, "cache_target_dirty_high_ratio_micro")
+		delete(additionalProperties, "cache_target_dirty_ratio_micro")
+		delete(additionalProperties, "cache_target_full_ratio_micro")
+		delete(additionalProperties, "create_time")
+		delete(additionalProperties, "crush_rule")
+		delete(additionalProperties, "erasure_code_profile")
+		delete(additionalProperties, "expected_num_objects")
+		delete(additionalProperties, "fast_read")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "flags_names")
+		delete(additionalProperties, "grade_table")
+		delete(additionalProperties, "hit_set_count")
+		delete(additionalProperties, "hit_set_grade_decay_rate")
+		delete(additionalProperties, "hit_set_params")
+		delete(additionalProperties, "hit_set_period")
+		delete(additionalProperties, "hit_set_search_last_n")
+		delete(additionalProperties, "last_change")
+		delete(additionalProperties, "last_force_op_resend")
+		delete(additionalProperties, "last_force_op_resend_preluminous")
+		delete(additionalProperties, "last_force_op_resend_prenautilus")
+		delete(additionalProperties, "last_pg_merge_meta")
+		delete(additionalProperties, "min_read_recency_for_promote")
+		delete(additionalProperties, "min_size")
+		delete(additionalProperties, "min_write_recency_for_promote")
+		delete(additionalProperties, "object_hash")
+		delete(additionalProperties, "options")
+		delete(additionalProperties, "pg_autoscale_mode")
+		delete(additionalProperties, "pg_num")
+		delete(additionalProperties, "pg_num_pending")
+		delete(additionalProperties, "pg_num_target")
+		delete(additionalProperties, "pg_placement_num")
+		delete(additionalProperties, "pg_placement_num_target")
+		delete(additionalProperties, "pool")
+		delete(additionalProperties, "pool_name")
+		delete(additionalProperties, "pool_snaps")
+		delete(additionalProperties, "quota_max_bytes")
+		delete(additionalProperties, "quota_max_objects")
+		delete(additionalProperties, "read_tier")
+		delete(additionalProperties, "removed_snaps")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "snap_epoch")
+		delete(additionalProperties, "snap_mode")
+		delete(additionalProperties, "snap_seq")
+		delete(additionalProperties, "stripe_width")
+		delete(additionalProperties, "target_max_bytes")
+		delete(additionalProperties, "target_max_objects")
+		delete(additionalProperties, "tier_of")
+		delete(additionalProperties, "tiers")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "use_gmt_hitset")
+		delete(additionalProperties, "write_tier")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiPoolGet200ResponseInner struct {

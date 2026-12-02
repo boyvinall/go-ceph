@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -39,6 +38,7 @@ type ApiRgwBucketBucketPutRequest struct {
 	Tags *string `json:"tags,omitempty"`
 	Uid *string `json:"uid,omitempty"`
 	VersioningState *string `json:"versioning_state,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwBucketBucketPutRequest ApiRgwBucketBucketPutRequest
@@ -695,6 +695,11 @@ func (o ApiRgwBucketBucketPutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VersioningState) {
 		toSerialize["versioning_state"] = o.VersioningState
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -722,15 +727,37 @@ func (o *ApiRgwBucketBucketPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwBucketBucketPutRequest := _ApiRgwBucketBucketPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwBucketBucketPutRequest)
+	err = json.Unmarshal(data, &varApiRgwBucketBucketPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwBucketBucketPutRequest(varApiRgwBucketBucketPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bucket_id")
+		delete(additionalProperties, "bucket_policy")
+		delete(additionalProperties, "canned_acl")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "encryption_state")
+		delete(additionalProperties, "encryption_type")
+		delete(additionalProperties, "key_id")
+		delete(additionalProperties, "lifecycle")
+		delete(additionalProperties, "lock_mode")
+		delete(additionalProperties, "lock_retention_period_days")
+		delete(additionalProperties, "lock_retention_period_years")
+		delete(additionalProperties, "mfa_delete")
+		delete(additionalProperties, "mfa_token_pin")
+		delete(additionalProperties, "mfa_token_serial")
+		delete(additionalProperties, "replication")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "uid")
+		delete(additionalProperties, "versioning_state")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

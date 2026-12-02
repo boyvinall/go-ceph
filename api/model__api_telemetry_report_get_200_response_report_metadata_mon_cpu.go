@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadataMonCpu{}
 type ApiTelemetryReportGet200ResponseReportMetadataMonCpu struct {
 	// 
 	IntelRCoreTMI78665UCPU190GHz int32 `json:"Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataMonCpu ApiTelemetryReportGet200ResponseReportMetadataMonCpu
@@ -80,6 +80,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataMonCpu) MarshalJSON() ([]b
 func (o ApiTelemetryReportGet200ResponseReportMetadataMonCpu) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz"] = o.IntelRCoreTMI78665UCPU190GHz
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataMonCpu) UnmarshalJSON(dat
 
 	varApiTelemetryReportGet200ResponseReportMetadataMonCpu := _ApiTelemetryReportGet200ResponseReportMetadataMonCpu{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataMonCpu)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataMonCpu)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataMonCpu(varApiTelemetryReportGet200ResponseReportMetadataMonCpu)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

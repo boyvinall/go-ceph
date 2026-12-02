@@ -23,7 +23,10 @@ type ApiPoolPoolNamePutRequest struct {
 	Configuration *string `json:"configuration,omitempty"`
 	Flags *string `json:"flags,omitempty"`
 	RbdMirroring *string `json:"rbd_mirroring,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiPoolPoolNamePutRequest ApiPoolPoolNamePutRequest
 
 // NewApiPoolPoolNamePutRequest instantiates a new ApiPoolPoolNamePutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o ApiPoolPoolNamePutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RbdMirroring) {
 		toSerialize["rbd_mirroring"] = o.RbdMirroring
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiPoolPoolNamePutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiPoolPoolNamePutRequest := _ApiPoolPoolNamePutRequest{}
+
+	err = json.Unmarshal(data, &varApiPoolPoolNamePutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiPoolPoolNamePutRequest(varApiPoolPoolNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "application_metadata")
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "rbd_mirroring")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiPoolPoolNamePutRequest struct {

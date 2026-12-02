@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -36,6 +35,7 @@ type ApiMonitorGet200ResponseMonStatusMonmap struct {
 	Modified string `json:"modified"`
 	// 
 	Mons []ApiMonitorGet200ResponseInQuorumInner `json:"mons"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMonitorGet200ResponseMonStatusMonmap ApiMonitorGet200ResponseMonStatusMonmap
@@ -275,6 +275,11 @@ func (o ApiMonitorGet200ResponseMonStatusMonmap) ToMap() (map[string]interface{}
 	toSerialize["min_mon_release_name"] = o.MinMonReleaseName
 	toSerialize["modified"] = o.Modified
 	toSerialize["mons"] = o.Mons
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -309,15 +314,27 @@ func (o *ApiMonitorGet200ResponseMonStatusMonmap) UnmarshalJSON(data []byte) (er
 
 	varApiMonitorGet200ResponseMonStatusMonmap := _ApiMonitorGet200ResponseMonStatusMonmap{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMonitorGet200ResponseMonStatusMonmap)
+	err = json.Unmarshal(data, &varApiMonitorGet200ResponseMonStatusMonmap)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMonitorGet200ResponseMonStatusMonmap(varApiMonitorGet200ResponseMonStatusMonmap)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "created")
+		delete(additionalProperties, "epoch")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "fsid")
+		delete(additionalProperties, "min_mon_release")
+		delete(additionalProperties, "min_mon_release_name")
+		delete(additionalProperties, "modified")
+		delete(additionalProperties, "mons")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadata{}
 type ApiTelemetryReportGet200ResponseReportMetadata struct {
 	Mon ApiTelemetryReportGet200ResponseReportMetadataMon `json:"mon"`
 	Osd ApiTelemetryReportGet200ResponseReportMetadataOsd `json:"osd"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadata ApiTelemetryReportGet200ResponseReportMetadata
@@ -106,6 +106,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadata) ToMap() (map[string]inte
 	toSerialize := map[string]interface{}{}
 	toSerialize["mon"] = o.Mon
 	toSerialize["osd"] = o.Osd
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadata) UnmarshalJSON(data []by
 
 	varApiTelemetryReportGet200ResponseReportMetadata := _ApiTelemetryReportGet200ResponseReportMetadata{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadata)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadata)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadata(varApiTelemetryReportGet200ResponseReportMetadata)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mon")
+		delete(additionalProperties, "osd")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

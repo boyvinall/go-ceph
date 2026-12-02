@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ApiRgwZonePostRequest struct {
 	ZoneEndpoints *string `json:"zone_endpoints,omitempty"`
 	ZoneName string `json:"zone_name"`
 	ZonegroupName *string `json:"zonegroup_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwZonePostRequest ApiRgwZonePostRequest
@@ -303,6 +303,11 @@ func (o ApiRgwZonePostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ZonegroupName) {
 		toSerialize["zonegroup_name"] = o.ZonegroupName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -330,15 +335,26 @@ func (o *ApiRgwZonePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwZonePostRequest := _ApiRgwZonePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwZonePostRequest)
+	err = json.Unmarshal(data, &varApiRgwZonePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwZonePostRequest(varApiRgwZonePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_key")
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "master")
+		delete(additionalProperties, "secret_key")
+		delete(additionalProperties, "zone_endpoints")
+		delete(additionalProperties, "zone_name")
+		delete(additionalProperties, "zonegroup_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

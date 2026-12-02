@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type ApiHostGet200Response struct {
 	Sources ApiHostGet200ResponseSources `json:"sources"`
 	// 
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostGet200Response ApiHostGet200Response
@@ -303,6 +303,11 @@ func (o ApiHostGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["services"] = o.Services
 	toSerialize["sources"] = o.Sources
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -338,15 +343,28 @@ func (o *ApiHostGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiHostGet200Response := _ApiHostGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostGet200Response)
+	err = json.Unmarshal(data, &varApiHostGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostGet200Response(varApiHostGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addr")
+		delete(additionalProperties, "ceph_version")
+		delete(additionalProperties, "hostname")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "service_instances")
+		delete(additionalProperties, "service_type")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "sources")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

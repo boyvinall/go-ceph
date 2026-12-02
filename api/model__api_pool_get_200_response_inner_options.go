@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiPoolGet200ResponseInnerOptions struct {
 	PgNumMax int32 `json:"pg_num_max"`
 	// 
 	PgNumMin int32 `json:"pg_num_min"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiPoolGet200ResponseInnerOptions ApiPoolGet200ResponseInnerOptions
@@ -108,6 +108,11 @@ func (o ApiPoolGet200ResponseInnerOptions) ToMap() (map[string]interface{}, erro
 	toSerialize := map[string]interface{}{}
 	toSerialize["pg_num_max"] = o.PgNumMax
 	toSerialize["pg_num_min"] = o.PgNumMin
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiPoolGet200ResponseInnerOptions) UnmarshalJSON(data []byte) (err erro
 
 	varApiPoolGet200ResponseInnerOptions := _ApiPoolGet200ResponseInnerOptions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiPoolGet200ResponseInnerOptions)
+	err = json.Unmarshal(data, &varApiPoolGet200ResponseInnerOptions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiPoolGet200ResponseInnerOptions(varApiPoolGet200ResponseInnerOptions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pg_num_max")
+		delete(additionalProperties, "pg_num_min")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

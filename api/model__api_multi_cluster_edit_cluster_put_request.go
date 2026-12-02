@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiMultiClusterEditClusterPutRequest struct {
 	Url string `json:"url"`
 	Username string `json:"username"`
 	Verify *bool `json:"verify,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMultiClusterEditClusterPutRequest ApiMultiClusterEditClusterPutRequest
@@ -236,6 +236,11 @@ func (o ApiMultiClusterEditClusterPutRequest) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Verify) {
 		toSerialize["verify"] = o.Verify
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -266,15 +271,25 @@ func (o *ApiMultiClusterEditClusterPutRequest) UnmarshalJSON(data []byte) (err e
 
 	varApiMultiClusterEditClusterPutRequest := _ApiMultiClusterEditClusterPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMultiClusterEditClusterPutRequest)
+	err = json.Unmarshal(data, &varApiMultiClusterEditClusterPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMultiClusterEditClusterPutRequest(varApiMultiClusterEditClusterPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cluster_alias")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "ssl_certificate")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "verify")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

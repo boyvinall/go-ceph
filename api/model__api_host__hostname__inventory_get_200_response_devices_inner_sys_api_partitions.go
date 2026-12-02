@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi
 // ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions 
 type ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions struct {
 	PartitionName ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName `json:"partition_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions
@@ -79,6 +79,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions) Mars
 func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["partition_name"] = o.PartitionName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions) Unm
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions := _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions(varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "partition_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

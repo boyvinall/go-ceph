@@ -26,7 +26,10 @@ type ApiMgrModuleGet200ResponseInner struct {
 	// Module Name
 	Name *string `json:"name,omitempty"`
 	Options *ApiMgrModuleGet200ResponseInnerOptions `json:"options,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiMgrModuleGet200ResponseInner ApiMgrModuleGet200ResponseInner
 
 // NewApiMgrModuleGet200ResponseInner instantiates a new ApiMgrModuleGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -195,7 +198,36 @@ func (o ApiMgrModuleGet200ResponseInner) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Options) {
 		toSerialize["options"] = o.Options
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiMgrModuleGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiMgrModuleGet200ResponseInner := _ApiMgrModuleGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiMgrModuleGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiMgrModuleGet200ResponseInner(varApiMgrModuleGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "always_on")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "options")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiMgrModuleGet200ResponseInner struct {

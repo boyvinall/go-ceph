@@ -27,7 +27,10 @@ type ApiSettingsGet200ResponseInner struct {
 	Type *string `json:"type,omitempty"`
 	// Settings Value
 	Value *bool `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiSettingsGet200ResponseInner ApiSettingsGet200ResponseInner
 
 // NewApiSettingsGet200ResponseInner instantiates a new ApiSettingsGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o ApiSettingsGet200ResponseInner) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiSettingsGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiSettingsGet200ResponseInner := _ApiSettingsGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiSettingsGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiSettingsGet200ResponseInner(varApiSettingsGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiSettingsGet200ResponseInner struct {

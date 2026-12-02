@@ -63,7 +63,10 @@ type RbdImage struct {
 	DiskUsage *int32 `json:"disk_usage,omitempty"`
 	// 
 	Configuration []RbdImageConfigurationInner `json:"configuration,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RbdImage RbdImage
 
 // NewRbdImage instantiates a new RbdImage object
 // This constructor will assign default values to properties that have it defined,
@@ -882,7 +885,54 @@ func (o RbdImage) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Configuration) {
 		toSerialize["configuration"] = o.Configuration
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RbdImage) UnmarshalJSON(data []byte) (err error) {
+	varRbdImage := _RbdImage{}
+
+	err = json.Unmarshal(data, &varRbdImage)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RbdImage(varRbdImage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "obj_size")
+		delete(additionalProperties, "num_objs")
+		delete(additionalProperties, "order")
+		delete(additionalProperties, "block_name_prefix")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "unique_id")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "image_format")
+		delete(additionalProperties, "pool_name")
+		delete(additionalProperties, "namespace")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "features_name")
+		delete(additionalProperties, "timestamp")
+		delete(additionalProperties, "stripe_count")
+		delete(additionalProperties, "stripe_unit")
+		delete(additionalProperties, "data_pool")
+		delete(additionalProperties, "parent")
+		delete(additionalProperties, "snapshots")
+		delete(additionalProperties, "total_disk_usage")
+		delete(additionalProperties, "disk_usage")
+		delete(additionalProperties, "configuration")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRbdImage struct {

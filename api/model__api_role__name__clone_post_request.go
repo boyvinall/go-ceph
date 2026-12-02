@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiRoleNameClonePostRequest{}
 // ApiRoleNameClonePostRequest struct for ApiRoleNameClonePostRequest
 type ApiRoleNameClonePostRequest struct {
 	NewName string `json:"new_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRoleNameClonePostRequest ApiRoleNameClonePostRequest
@@ -79,6 +79,11 @@ func (o ApiRoleNameClonePostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiRoleNameClonePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["new_name"] = o.NewName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiRoleNameClonePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRoleNameClonePostRequest := _ApiRoleNameClonePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRoleNameClonePostRequest)
+	err = json.Unmarshal(data, &varApiRoleNameClonePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRoleNameClonePostRequest(varApiRoleNameClonePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "new_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

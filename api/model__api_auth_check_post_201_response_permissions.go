@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiAuthCheckPost201ResponsePermissions{}
 type ApiAuthCheckPost201ResponsePermissions struct {
 	// 
 	Cephfs []string `json:"cephfs"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiAuthCheckPost201ResponsePermissions ApiAuthCheckPost201ResponsePermissions
@@ -80,6 +80,11 @@ func (o ApiAuthCheckPost201ResponsePermissions) MarshalJSON() ([]byte, error) {
 func (o ApiAuthCheckPost201ResponsePermissions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["cephfs"] = o.Cephfs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiAuthCheckPost201ResponsePermissions) UnmarshalJSON(data []byte) (err
 
 	varApiAuthCheckPost201ResponsePermissions := _ApiAuthCheckPost201ResponsePermissions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiAuthCheckPost201ResponsePermissions)
+	err = json.Unmarshal(data, &varApiAuthCheckPost201ResponsePermissions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiAuthCheckPost201ResponsePermissions(varApiAuthCheckPost201ResponsePermissions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cephfs")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiTelemetryReportGet200ResponseReportMetadataOsd struct {
 	Os ApiTelemetryReportGet200ResponseReportMetadataMonOs `json:"os"`
 	OsdObjectstore ApiTelemetryReportGet200ResponseReportMetadataOsdOsdObjectstore `json:"osd_objectstore"`
 	Rotational ApiTelemetryReportGet200ResponseReportMetadataOsdRotational `json:"rotational"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataOsd ApiTelemetryReportGet200ResponseReportMetadataOsd
@@ -322,6 +322,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataOsd) ToMap() (map[string]i
 	toSerialize["os"] = o.Os
 	toSerialize["osd_objectstore"] = o.OsdObjectstore
 	toSerialize["rotational"] = o.Rotational
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -358,15 +363,29 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataOsd) UnmarshalJSON(data [
 
 	varApiTelemetryReportGet200ResponseReportMetadataOsd := _ApiTelemetryReportGet200ResponseReportMetadataOsd{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataOsd)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataOsd)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataOsd(varApiTelemetryReportGet200ResponseReportMetadataOsd)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "arch")
+		delete(additionalProperties, "ceph_version")
+		delete(additionalProperties, "cpu")
+		delete(additionalProperties, "distro")
+		delete(additionalProperties, "distro_description")
+		delete(additionalProperties, "kernel_description")
+		delete(additionalProperties, "kernel_version")
+		delete(additionalProperties, "os")
+		delete(additionalProperties, "osd_objectstore")
+		delete(additionalProperties, "rotational")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

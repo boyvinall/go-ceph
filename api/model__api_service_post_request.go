@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiServicePostRequest{}
 type ApiServicePostRequest struct {
 	ServiceName string `json:"service_name"`
 	ServiceSpec string `json:"service_spec"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiServicePostRequest ApiServicePostRequest
@@ -106,6 +106,11 @@ func (o ApiServicePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["service_name"] = o.ServiceName
 	toSerialize["service_spec"] = o.ServiceSpec
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiServicePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiServicePostRequest := _ApiServicePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiServicePostRequest)
+	err = json.Unmarshal(data, &varApiServicePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiServicePostRequest(varApiServicePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "service_name")
+		delete(additionalProperties, "service_spec")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiClusterUserPutRequestCapabilitiesInner struct {
 	Cap string `json:"cap"`
 	// Entity to edit
 	Entity string `json:"entity"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiClusterUserPutRequestCapabilitiesInner ApiClusterUserPutRequestCapabilitiesInner
@@ -108,6 +108,11 @@ func (o ApiClusterUserPutRequestCapabilitiesInner) ToMap() (map[string]interface
 	toSerialize := map[string]interface{}{}
 	toSerialize["cap"] = o.Cap
 	toSerialize["entity"] = o.Entity
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiClusterUserPutRequestCapabilitiesInner) UnmarshalJSON(data []byte) (
 
 	varApiClusterUserPutRequestCapabilitiesInner := _ApiClusterUserPutRequestCapabilitiesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiClusterUserPutRequestCapabilitiesInner)
+	err = json.Unmarshal(data, &varApiClusterUserPutRequestCapabilitiesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiClusterUserPutRequestCapabilitiesInner(varApiClusterUserPutRequestCapabilitiesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cap")
+		delete(additionalProperties, "entity")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

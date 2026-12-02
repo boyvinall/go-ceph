@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiBlockPoolPoolNameNamespacePostRequest{}
 // ApiBlockPoolPoolNameNamespacePostRequest struct for ApiBlockPoolPoolNameNamespacePostRequest
 type ApiBlockPoolPoolNameNamespacePostRequest struct {
 	Namespace string `json:"namespace"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockPoolPoolNameNamespacePostRequest ApiBlockPoolPoolNameNamespacePostRequest
@@ -79,6 +79,11 @@ func (o ApiBlockPoolPoolNameNamespacePostRequest) MarshalJSON() ([]byte, error) 
 func (o ApiBlockPoolPoolNameNamespacePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["namespace"] = o.Namespace
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiBlockPoolPoolNameNamespacePostRequest) UnmarshalJSON(data []byte) (e
 
 	varApiBlockPoolPoolNameNamespacePostRequest := _ApiBlockPoolPoolNameNamespacePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockPoolPoolNameNamespacePostRequest)
+	err = json.Unmarshal(data, &varApiBlockPoolPoolNameNamespacePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockPoolPoolNameNamespacePostRequest(varApiBlockPoolPoolNameNamespacePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "namespace")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

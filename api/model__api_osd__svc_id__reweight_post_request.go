@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiOsdSvcIdReweightPostRequest{}
 // ApiOsdSvcIdReweightPostRequest struct for ApiOsdSvcIdReweightPostRequest
 type ApiOsdSvcIdReweightPostRequest struct {
 	Weight string `json:"weight"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdSvcIdReweightPostRequest ApiOsdSvcIdReweightPostRequest
@@ -79,6 +79,11 @@ func (o ApiOsdSvcIdReweightPostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiOsdSvcIdReweightPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["weight"] = o.Weight
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiOsdSvcIdReweightPostRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varApiOsdSvcIdReweightPostRequest := _ApiOsdSvcIdReweightPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdSvcIdReweightPostRequest)
+	err = json.Unmarshal(data, &varApiOsdSvcIdReweightPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdSvcIdReweightPostRequest(varApiOsdSvcIdReweightPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "weight")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

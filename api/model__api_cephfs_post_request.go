@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiCephfsPostRequest{}
 type ApiCephfsPostRequest struct {
 	Name string `json:"name"`
 	ServiceSpec string `json:"service_spec"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsPostRequest ApiCephfsPostRequest
@@ -106,6 +106,11 @@ func (o ApiCephfsPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["service_spec"] = o.ServiceSpec
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiCephfsPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCephfsPostRequest := _ApiCephfsPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsPostRequest)
+	err = json.Unmarshal(data, &varApiCephfsPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsPostRequest(varApiCephfsPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "service_spec")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

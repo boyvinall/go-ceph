@@ -32,7 +32,10 @@ type ApiBlockImageImageSpecPutRequest struct {
 	Resync *bool `json:"resync,omitempty"`
 	ScheduleInterval *string `json:"schedule_interval,omitempty"`
 	Size *int32 `json:"size,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockImageImageSpecPutRequest ApiBlockImageImageSpecPutRequest
 
 // NewApiBlockImageImageSpecPutRequest instantiates a new ApiBlockImageImageSpecPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -532,7 +535,45 @@ func (o ApiBlockImageImageSpecPutRequest) ToMap() (map[string]interface{}, error
 	if !IsNil(o.Size) {
 		toSerialize["size"] = o.Size
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockImageImageSpecPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockImageImageSpecPutRequest := _ApiBlockImageImageSpecPutRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockImageImageSpecPutRequest(varApiBlockImageImageSpecPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "enable_mirror")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "force")
+		delete(additionalProperties, "image_mirror_mode")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "mirror_mode")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "primary")
+		delete(additionalProperties, "remove_scheduling")
+		delete(additionalProperties, "resync")
+		delete(additionalProperties, "schedule_interval")
+		delete(additionalProperties, "size")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockImageImageSpecPutRequest struct {

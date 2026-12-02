@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiCephfsFsIdWriteToFilePostRequest{}
 type ApiCephfsFsIdWriteToFilePostRequest struct {
 	Buf string `json:"buf"`
 	Path string `json:"path"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdWriteToFilePostRequest ApiCephfsFsIdWriteToFilePostRequest
@@ -106,6 +106,11 @@ func (o ApiCephfsFsIdWriteToFilePostRequest) ToMap() (map[string]interface{}, er
 	toSerialize := map[string]interface{}{}
 	toSerialize["buf"] = o.Buf
 	toSerialize["path"] = o.Path
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiCephfsFsIdWriteToFilePostRequest) UnmarshalJSON(data []byte) (err er
 
 	varApiCephfsFsIdWriteToFilePostRequest := _ApiCephfsFsIdWriteToFilePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdWriteToFilePostRequest)
+	err = json.Unmarshal(data, &varApiCephfsFsIdWriteToFilePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdWriteToFilePostRequest(varApiCephfsFsIdWriteToFilePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "buf")
+		delete(additionalProperties, "path")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

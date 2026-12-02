@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -42,6 +41,7 @@ type ApiNfsGaneshaExportPost201Response struct {
 	Squash string `json:"squash"`
 	// List of transport types
 	Transports []string `json:"transports"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNfsGaneshaExportPost201Response ApiNfsGaneshaExportPost201Response
@@ -359,6 +359,11 @@ func (o ApiNfsGaneshaExportPost201Response) ToMap() (map[string]interface{}, err
 	toSerialize["security_label"] = o.SecurityLabel
 	toSerialize["squash"] = o.Squash
 	toSerialize["transports"] = o.Transports
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -396,15 +401,30 @@ func (o *ApiNfsGaneshaExportPost201Response) UnmarshalJSON(data []byte) (err err
 
 	varApiNfsGaneshaExportPost201Response := _ApiNfsGaneshaExportPost201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNfsGaneshaExportPost201Response)
+	err = json.Unmarshal(data, &varApiNfsGaneshaExportPost201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNfsGaneshaExportPost201Response(varApiNfsGaneshaExportPost201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_type")
+		delete(additionalProperties, "clients")
+		delete(additionalProperties, "cluster_id")
+		delete(additionalProperties, "export_id")
+		delete(additionalProperties, "fsal")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "protocols")
+		delete(additionalProperties, "pseudo")
+		delete(additionalProperties, "security_label")
+		delete(additionalProperties, "squash")
+		delete(additionalProperties, "transports")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

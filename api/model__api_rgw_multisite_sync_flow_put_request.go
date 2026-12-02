@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ApiRgwMultisiteSyncFlowPutRequest struct {
 	GroupId string `json:"group_id"`
 	SourceZone *string `json:"source_zone,omitempty"`
 	Zones *string `json:"zones,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwMultisiteSyncFlowPutRequest ApiRgwMultisiteSyncFlowPutRequest
@@ -281,6 +281,11 @@ func (o ApiRgwMultisiteSyncFlowPutRequest) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.Zones) {
 		toSerialize["zones"] = o.Zones
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -310,15 +315,26 @@ func (o *ApiRgwMultisiteSyncFlowPutRequest) UnmarshalJSON(data []byte) (err erro
 
 	varApiRgwMultisiteSyncFlowPutRequest := _ApiRgwMultisiteSyncFlowPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwMultisiteSyncFlowPutRequest)
+	err = json.Unmarshal(data, &varApiRgwMultisiteSyncFlowPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwMultisiteSyncFlowPutRequest(varApiRgwMultisiteSyncFlowPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bucket_name")
+		delete(additionalProperties, "destination_zone")
+		delete(additionalProperties, "flow_id")
+		delete(additionalProperties, "flow_type")
+		delete(additionalProperties, "group_id")
+		delete(additionalProperties, "source_zone")
+		delete(additionalProperties, "zones")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest{}
 type ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest struct {
 	Direction string `json:"direction"`
 	Token string `json:"token"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest
@@ -106,6 +106,11 @@ func (o ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest) ToMap() (map[stri
 	toSerialize := map[string]interface{}{}
 	toSerialize["direction"] = o.Direction
 	toSerialize["token"] = o.Token
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest) UnmarshalJSON(da
 
 	varApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest := _ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest)
+	err = json.Unmarshal(data, &varApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest(varApiBlockMirroringPoolPoolNameBootstrapPeerPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "token")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

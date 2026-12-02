@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ApiHealthMinimalGet200ResponseFsMapFilesystemsInner struct {
 	Mdsmap ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap `json:"mdsmap"`
 	// 
 	Standbys string `json:"standbys"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseFsMapFilesystemsInner ApiHealthMinimalGet200ResponseFsMapFilesystemsInner
@@ -107,6 +107,11 @@ func (o ApiHealthMinimalGet200ResponseFsMapFilesystemsInner) ToMap() (map[string
 	toSerialize := map[string]interface{}{}
 	toSerialize["mdsmap"] = o.Mdsmap
 	toSerialize["standbys"] = o.Standbys
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ApiHealthMinimalGet200ResponseFsMapFilesystemsInner) UnmarshalJSON(data
 
 	varApiHealthMinimalGet200ResponseFsMapFilesystemsInner := _ApiHealthMinimalGet200ResponseFsMapFilesystemsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseFsMapFilesystemsInner)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseFsMapFilesystemsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseFsMapFilesystemsInner(varApiHealthMinimalGet200ResponseFsMapFilesystemsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mdsmap")
+		delete(additionalProperties, "standbys")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

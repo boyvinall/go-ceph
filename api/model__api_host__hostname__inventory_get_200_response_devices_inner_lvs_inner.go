@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -37,6 +36,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner struct {
 	OsdspecAffinity string `json:"osdspec_affinity"`
 	// 
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner
@@ -276,6 +276,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner) ToMap() (map
 	toSerialize["osd_id"] = o.OsdId
 	toSerialize["osdspec_affinity"] = o.OsdspecAffinity
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -310,15 +315,27 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner) UnmarshalJS
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner := _ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner(varApiHostHostnameInventoryGet200ResponseDevicesInnerLvsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "block_uuid")
+		delete(additionalProperties, "cluster_fsid")
+		delete(additionalProperties, "cluster_name")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "osd_fsid")
+		delete(additionalProperties, "osd_id")
+		delete(additionalProperties, "osdspec_affinity")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -27,7 +27,10 @@ type ApiIscsiTargetPostRequest struct {
 	Portals *string `json:"portals,omitempty"`
 	TargetControls *string `json:"target_controls,omitempty"`
 	TargetIqn *string `json:"target_iqn,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiIscsiTargetPostRequest ApiIscsiTargetPostRequest
 
 // NewApiIscsiTargetPostRequest instantiates a new ApiIscsiTargetPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -336,7 +339,40 @@ func (o ApiIscsiTargetPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TargetIqn) {
 		toSerialize["target_iqn"] = o.TargetIqn
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiIscsiTargetPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiIscsiTargetPostRequest := _ApiIscsiTargetPostRequest{}
+
+	err = json.Unmarshal(data, &varApiIscsiTargetPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiIscsiTargetPostRequest(varApiIscsiTargetPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "acl_enabled")
+		delete(additionalProperties, "auth")
+		delete(additionalProperties, "clients")
+		delete(additionalProperties, "disks")
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "portals")
+		delete(additionalProperties, "target_controls")
+		delete(additionalProperties, "target_iqn")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiIscsiTargetPostRequest struct {

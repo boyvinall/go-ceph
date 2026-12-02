@@ -25,7 +25,10 @@ type RbdImageConfigurationInner struct {
 	Value *string `json:"value,omitempty"`
 	// 
 	Source *int32 `json:"source,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RbdImageConfigurationInner RbdImageConfigurationInner
 
 // NewRbdImageConfigurationInner instantiates a new RbdImageConfigurationInner object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o RbdImageConfigurationInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RbdImageConfigurationInner) UnmarshalJSON(data []byte) (err error) {
+	varRbdImageConfigurationInner := _RbdImageConfigurationInner{}
+
+	err = json.Unmarshal(data, &varRbdImageConfigurationInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RbdImageConfigurationInner(varRbdImageConfigurationInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "source")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRbdImageConfigurationInner struct {

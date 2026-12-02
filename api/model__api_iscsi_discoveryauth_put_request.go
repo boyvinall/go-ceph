@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiIscsiDiscoveryauthPutRequest struct {
 	Password string `json:"password"`
 	// Username
 	User string `json:"user"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiIscsiDiscoveryauthPutRequest ApiIscsiDiscoveryauthPutRequest
@@ -164,6 +164,11 @@ func (o ApiIscsiDiscoveryauthPutRequest) ToMap() (map[string]interface{}, error)
 	toSerialize["mutual_user"] = o.MutualUser
 	toSerialize["password"] = o.Password
 	toSerialize["user"] = o.User
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiIscsiDiscoveryauthPutRequest) UnmarshalJSON(data []byte) (err error)
 
 	varApiIscsiDiscoveryauthPutRequest := _ApiIscsiDiscoveryauthPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiIscsiDiscoveryauthPutRequest)
+	err = json.Unmarshal(data, &varApiIscsiDiscoveryauthPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiIscsiDiscoveryauthPutRequest(varApiIscsiDiscoveryauthPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mutual_password")
+		delete(additionalProperties, "mutual_user")
+		delete(additionalProperties, "password")
+		delete(additionalProperties, "user")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

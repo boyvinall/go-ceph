@@ -27,7 +27,10 @@ type ApiOsdFlagsIndividualPutRequestFlags struct {
 	Noout *bool `json:"noout,omitempty"`
 	// Sets/unsets `noup`
 	Noup *bool `json:"noup,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiOsdFlagsIndividualPutRequestFlags ApiOsdFlagsIndividualPutRequestFlags
 
 // NewApiOsdFlagsIndividualPutRequestFlags instantiates a new ApiOsdFlagsIndividualPutRequestFlags object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o ApiOsdFlagsIndividualPutRequestFlags) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Noup) {
 		toSerialize["noup"] = o.Noup
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiOsdFlagsIndividualPutRequestFlags) UnmarshalJSON(data []byte) (err error) {
+	varApiOsdFlagsIndividualPutRequestFlags := _ApiOsdFlagsIndividualPutRequestFlags{}
+
+	err = json.Unmarshal(data, &varApiOsdFlagsIndividualPutRequestFlags)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOsdFlagsIndividualPutRequestFlags(varApiOsdFlagsIndividualPutRequestFlags)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nodown")
+		delete(additionalProperties, "noin")
+		delete(additionalProperties, "noout")
+		delete(additionalProperties, "noup")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiOsdFlagsIndividualPutRequestFlags struct {

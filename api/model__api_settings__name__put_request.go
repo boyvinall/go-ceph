@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiSettingsNamePutRequest{}
 // ApiSettingsNamePutRequest struct for ApiSettingsNamePutRequest
 type ApiSettingsNamePutRequest struct {
 	Value string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiSettingsNamePutRequest ApiSettingsNamePutRequest
@@ -79,6 +79,11 @@ func (o ApiSettingsNamePutRequest) MarshalJSON() ([]byte, error) {
 func (o ApiSettingsNamePutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiSettingsNamePutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiSettingsNamePutRequest := _ApiSettingsNamePutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiSettingsNamePutRequest)
+	err = json.Unmarshal(data, &varApiSettingsNamePutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiSettingsNamePutRequest(varApiSettingsNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

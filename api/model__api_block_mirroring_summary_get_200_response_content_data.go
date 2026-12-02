@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiBlockMirroringSummaryGet200ResponseContentData struct {
 	ImageSyncing []string `json:"image_syncing"`
 	// Pools
 	Pools []ApiBlockMirroringSummaryGet200ResponseContentDataPoolsInner `json:"pools"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockMirroringSummaryGet200ResponseContentData ApiBlockMirroringSummaryGet200ResponseContentData
@@ -192,6 +192,11 @@ func (o ApiBlockMirroringSummaryGet200ResponseContentData) ToMap() (map[string]i
 	toSerialize["image_ready"] = o.ImageReady
 	toSerialize["image_syncing"] = o.ImageSyncing
 	toSerialize["pools"] = o.Pools
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *ApiBlockMirroringSummaryGet200ResponseContentData) UnmarshalJSON(data [
 
 	varApiBlockMirroringSummaryGet200ResponseContentData := _ApiBlockMirroringSummaryGet200ResponseContentData{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockMirroringSummaryGet200ResponseContentData)
+	err = json.Unmarshal(data, &varApiBlockMirroringSummaryGet200ResponseContentData)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockMirroringSummaryGet200ResponseContentData(varApiBlockMirroringSummaryGet200ResponseContentData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "daemons")
+		delete(additionalProperties, "image_error")
+		delete(additionalProperties, "image_ready")
+		delete(additionalProperties, "image_syncing")
+		delete(additionalProperties, "pools")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

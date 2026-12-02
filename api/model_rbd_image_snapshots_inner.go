@@ -37,7 +37,10 @@ type RbdImageSnapshotsInner struct {
 	Children []int32 `json:"children,omitempty"`
 	// 
 	DiskUsage *float32 `json:"disk_usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RbdImageSnapshotsInner RbdImageSnapshotsInner
 
 // NewRbdImageSnapshotsInner instantiates a new RbdImageSnapshotsInner object
 // This constructor will assign default values to properties that have it defined,
@@ -391,7 +394,41 @@ func (o RbdImageSnapshotsInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DiskUsage) {
 		toSerialize["disk_usage"] = o.DiskUsage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RbdImageSnapshotsInner) UnmarshalJSON(data []byte) (err error) {
+	varRbdImageSnapshotsInner := _RbdImageSnapshotsInner{}
+
+	err = json.Unmarshal(data, &varRbdImageSnapshotsInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RbdImageSnapshotsInner(varRbdImageSnapshotsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "namespace")
+		delete(additionalProperties, "timestamp")
+		delete(additionalProperties, "is_protected")
+		delete(additionalProperties, "used_bytes")
+		delete(additionalProperties, "children")
+		delete(additionalProperties, "disk_usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRbdImageSnapshotsInner struct {

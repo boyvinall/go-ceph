@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner struct {
 	Nonce int32 `json:"nonce"`
 	// 
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner
@@ -136,6 +136,11 @@ func (o ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner) ToMap() (m
 	toSerialize["addr"] = o.Addr
 	toSerialize["nonce"] = o.Nonce
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner) Unmarshal
 
 	varApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner := _ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner)
+	err = json.Unmarshal(data, &varApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner(varApiMonitorGet200ResponseInQuorumInnerPublicAddrsAddrvecInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addr")
+		delete(additionalProperties, "nonce")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

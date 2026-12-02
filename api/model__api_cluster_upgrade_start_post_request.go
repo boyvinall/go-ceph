@@ -25,7 +25,10 @@ type ApiClusterUpgradeStartPostRequest struct {
 	Limit *string `json:"limit,omitempty"`
 	Services *string `json:"services,omitempty"`
 	Version *string `json:"version,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiClusterUpgradeStartPostRequest ApiClusterUpgradeStartPostRequest
 
 // NewApiClusterUpgradeStartPostRequest instantiates a new ApiClusterUpgradeStartPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -264,7 +267,38 @@ func (o ApiClusterUpgradeStartPostRequest) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiClusterUpgradeStartPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiClusterUpgradeStartPostRequest := _ApiClusterUpgradeStartPostRequest{}
+
+	err = json.Unmarshal(data, &varApiClusterUpgradeStartPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiClusterUpgradeStartPostRequest(varApiClusterUpgradeStartPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "daemon_types")
+		delete(additionalProperties, "host_placement")
+		delete(additionalProperties, "image")
+		delete(additionalProperties, "limit")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "version")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiClusterUpgradeStartPostRequest struct {

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiHealthMinimalGet200ResponseDfStats struct {
 	TotalBytes int32 `json:"total_bytes"`
 	// 
 	TotalUsedRawBytes int32 `json:"total_used_raw_bytes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseDfStats ApiHealthMinimalGet200ResponseDfStats
@@ -136,6 +136,11 @@ func (o ApiHealthMinimalGet200ResponseDfStats) ToMap() (map[string]interface{}, 
 	toSerialize["total_avail_bytes"] = o.TotalAvailBytes
 	toSerialize["total_bytes"] = o.TotalBytes
 	toSerialize["total_used_raw_bytes"] = o.TotalUsedRawBytes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiHealthMinimalGet200ResponseDfStats) UnmarshalJSON(data []byte) (err 
 
 	varApiHealthMinimalGet200ResponseDfStats := _ApiHealthMinimalGet200ResponseDfStats{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseDfStats)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseDfStats)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseDfStats(varApiHealthMinimalGet200ResponseDfStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total_avail_bytes")
+		delete(additionalProperties, "total_bytes")
+		delete(additionalProperties, "total_used_raw_bytes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

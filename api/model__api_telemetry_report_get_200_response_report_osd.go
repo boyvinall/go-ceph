@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiTelemetryReportGet200ResponseReportOsd struct {
 	RequireMinCompatClient string `json:"require_min_compat_client"`
 	// 
 	RequireOsdRelease string `json:"require_osd_release"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportOsd ApiTelemetryReportGet200ResponseReportOsd
@@ -164,6 +164,11 @@ func (o ApiTelemetryReportGet200ResponseReportOsd) ToMap() (map[string]interface
 	toSerialize["count"] = o.Count
 	toSerialize["require_min_compat_client"] = o.RequireMinCompatClient
 	toSerialize["require_osd_release"] = o.RequireOsdRelease
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiTelemetryReportGet200ResponseReportOsd) UnmarshalJSON(data []byte) (
 
 	varApiTelemetryReportGet200ResponseReportOsd := _ApiTelemetryReportGet200ResponseReportOsd{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportOsd)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportOsd)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportOsd(varApiTelemetryReportGet200ResponseReportOsd)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cluster_network")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "require_min_compat_client")
+		delete(additionalProperties, "require_osd_release")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -45,6 +44,7 @@ type ApiMgrModuleGet200ResponseInnerOptionsOptionName struct {
 	Tags []string `json:"tags"`
 	// Type of the option
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMgrModuleGet200ResponseInnerOptionsOptionName ApiMgrModuleGet200ResponseInnerOptionsOptionName
@@ -388,6 +388,11 @@ func (o ApiMgrModuleGet200ResponseInnerOptionsOptionName) ToMap() (map[string]in
 	toSerialize["see_also"] = o.SeeAlso
 	toSerialize["tags"] = o.Tags
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -426,15 +431,31 @@ func (o *ApiMgrModuleGet200ResponseInnerOptionsOptionName) UnmarshalJSON(data []
 
 	varApiMgrModuleGet200ResponseInnerOptionsOptionName := _ApiMgrModuleGet200ResponseInnerOptionsOptionName{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMgrModuleGet200ResponseInnerOptionsOptionName)
+	err = json.Unmarshal(data, &varApiMgrModuleGet200ResponseInnerOptionsOptionName)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMgrModuleGet200ResponseInnerOptionsOptionName(varApiMgrModuleGet200ResponseInnerOptionsOptionName)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "default_value")
+		delete(additionalProperties, "desc")
+		delete(additionalProperties, "enum_allowed")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "level")
+		delete(additionalProperties, "long_desc")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "see_also")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

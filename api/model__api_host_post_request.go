@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiHostPostRequest struct {
 	Labels []string `json:"labels,omitempty"`
 	// Host Status
 	Status *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostPostRequest ApiHostPostRequest
@@ -191,6 +191,11 @@ func (o ApiHostPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,23 @@ func (o *ApiHostPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiHostPostRequest := _ApiHostPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostPostRequest)
+	err = json.Unmarshal(data, &varApiHostPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostPostRequest(varApiHostPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addr")
+		delete(additionalProperties, "hostname")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

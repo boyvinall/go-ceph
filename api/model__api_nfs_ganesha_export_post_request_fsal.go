@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiNfsGaneshaExportPostRequestFsal struct {
 	Name string `json:"name"`
 	// Name of xattr for security label
 	SecLabelXattr *string `json:"sec_label_xattr,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNfsGaneshaExportPostRequestFsal ApiNfsGaneshaExportPostRequestFsal
@@ -154,6 +154,11 @@ func (o ApiNfsGaneshaExportPostRequestFsal) ToMap() (map[string]interface{}, err
 	if !IsNil(o.SecLabelXattr) {
 		toSerialize["sec_label_xattr"] = o.SecLabelXattr
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -181,15 +186,22 @@ func (o *ApiNfsGaneshaExportPostRequestFsal) UnmarshalJSON(data []byte) (err err
 
 	varApiNfsGaneshaExportPostRequestFsal := _ApiNfsGaneshaExportPostRequestFsal{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNfsGaneshaExportPostRequestFsal)
+	err = json.Unmarshal(data, &varApiNfsGaneshaExportPostRequestFsal)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNfsGaneshaExportPostRequestFsal(varApiNfsGaneshaExportPostRequestFsal)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fs_name")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "sec_label_xattr")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

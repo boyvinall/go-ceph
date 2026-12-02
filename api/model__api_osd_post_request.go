@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ApiOsdPostRequest struct {
 	Data string `json:"data"`
 	Method string `json:"method"`
 	TrackingId string `json:"tracking_id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdPostRequest ApiOsdPostRequest
@@ -133,6 +133,11 @@ func (o ApiOsdPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["data"] = o.Data
 	toSerialize["method"] = o.Method
 	toSerialize["tracking_id"] = o.TrackingId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *ApiOsdPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiOsdPostRequest := _ApiOsdPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdPostRequest)
+	err = json.Unmarshal(data, &varApiOsdPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdPostRequest(varApiOsdPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		delete(additionalProperties, "method")
+		delete(additionalProperties, "tracking_id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

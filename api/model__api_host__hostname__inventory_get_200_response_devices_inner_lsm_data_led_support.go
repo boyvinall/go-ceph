@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport struct 
 	IDENTstatus string `json:"IDENTstatus"`
 	// 
 	IDENTsupport string `json:"IDENTsupport"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport
@@ -164,6 +164,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport) ToM
 	toSerialize["FAILsupport"] = o.FAILsupport
 	toSerialize["IDENTstatus"] = o.IDENTstatus
 	toSerialize["IDENTsupport"] = o.IDENTsupport
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport) Un
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport := _ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport(varApiHostHostnameInventoryGet200ResponseDevicesInnerLsmDataLedSupport)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "FAILstatus")
+		delete(additionalProperties, "FAILsupport")
+		delete(additionalProperties, "IDENTstatus")
+		delete(additionalProperties, "IDENTsupport")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

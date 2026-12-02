@@ -23,7 +23,10 @@ type ApiRgwDaemonSetMultisiteConfigPutRequest struct {
 	RealmName *string `json:"realm_name,omitempty"`
 	ZoneName *string `json:"zone_name,omitempty"`
 	ZonegroupName *string `json:"zonegroup_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwDaemonSetMultisiteConfigPutRequest ApiRgwDaemonSetMultisiteConfigPutRequest
 
 // NewApiRgwDaemonSetMultisiteConfigPutRequest instantiates a new ApiRgwDaemonSetMultisiteConfigPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o ApiRgwDaemonSetMultisiteConfigPutRequest) ToMap() (map[string]interface{
 	if !IsNil(o.ZonegroupName) {
 		toSerialize["zonegroup_name"] = o.ZonegroupName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwDaemonSetMultisiteConfigPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwDaemonSetMultisiteConfigPutRequest := _ApiRgwDaemonSetMultisiteConfigPutRequest{}
+
+	err = json.Unmarshal(data, &varApiRgwDaemonSetMultisiteConfigPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwDaemonSetMultisiteConfigPutRequest(varApiRgwDaemonSetMultisiteConfigPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "realm_name")
+		delete(additionalProperties, "zone_name")
+		delete(additionalProperties, "zonegroup_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwDaemonSetMultisiteConfigPutRequest struct {

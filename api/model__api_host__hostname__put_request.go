@@ -29,7 +29,10 @@ type ApiHostHostnamePutRequest struct {
 	Maintenance *bool `json:"maintenance,omitempty"`
 	// Update Labels
 	UpdateLabels *bool `json:"update_labels,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiHostHostnamePutRequest ApiHostHostnamePutRequest
 
 // NewApiHostHostnamePutRequest instantiates a new ApiHostHostnamePutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -249,7 +252,37 @@ func (o ApiHostHostnamePutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UpdateLabels) {
 		toSerialize["update_labels"] = o.UpdateLabels
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiHostHostnamePutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiHostHostnamePutRequest := _ApiHostHostnamePutRequest{}
+
+	err = json.Unmarshal(data, &varApiHostHostnamePutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiHostHostnamePutRequest(varApiHostHostnamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "drain")
+		delete(additionalProperties, "force")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "maintenance")
+		delete(additionalProperties, "update_labels")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiHostHostnamePutRequest struct {

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -55,6 +54,7 @@ type ApiAuthPost201ResponsePermissions struct {
 	Rgw []string `json:"rgw,omitempty"`
 	// 
 	User []string `json:"user,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiAuthPost201ResponsePermissions ApiAuthPost201ResponsePermissions
@@ -672,6 +672,11 @@ func (o ApiAuthPost201ResponsePermissions) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.User) {
 		toSerialize["user"] = o.User
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -699,15 +704,36 @@ func (o *ApiAuthPost201ResponsePermissions) UnmarshalJSON(data []byte) (err erro
 
 	varApiAuthPost201ResponsePermissions := _ApiAuthPost201ResponsePermissions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiAuthPost201ResponsePermissions)
+	err = json.Unmarshal(data, &varApiAuthPost201ResponsePermissions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiAuthPost201ResponsePermissions(varApiAuthPost201ResponsePermissions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cephfs")
+		delete(additionalProperties, "config-opt")
+		delete(additionalProperties, "dashboard-settings")
+		delete(additionalProperties, "grafana")
+		delete(additionalProperties, "hosts")
+		delete(additionalProperties, "iscsi")
+		delete(additionalProperties, "log")
+		delete(additionalProperties, "manager")
+		delete(additionalProperties, "monitor")
+		delete(additionalProperties, "nfs-ganesha")
+		delete(additionalProperties, "osd")
+		delete(additionalProperties, "pool")
+		delete(additionalProperties, "prometheus")
+		delete(additionalProperties, "rbd-image")
+		delete(additionalProperties, "rbd-mirroring")
+		delete(additionalProperties, "rgw")
+		delete(additionalProperties, "user")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

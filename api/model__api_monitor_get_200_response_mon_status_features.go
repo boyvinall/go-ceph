@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiMonitorGet200ResponseMonStatusFeatures struct {
 	RequiredCon string `json:"required_con"`
 	// 
 	RequiredMon []int32 `json:"required_mon"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMonitorGet200ResponseMonStatusFeatures ApiMonitorGet200ResponseMonStatusFeatures
@@ -164,6 +164,11 @@ func (o ApiMonitorGet200ResponseMonStatusFeatures) ToMap() (map[string]interface
 	toSerialize["quorum_mon"] = o.QuorumMon
 	toSerialize["required_con"] = o.RequiredCon
 	toSerialize["required_mon"] = o.RequiredMon
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *ApiMonitorGet200ResponseMonStatusFeatures) UnmarshalJSON(data []byte) (
 
 	varApiMonitorGet200ResponseMonStatusFeatures := _ApiMonitorGet200ResponseMonStatusFeatures{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMonitorGet200ResponseMonStatusFeatures)
+	err = json.Unmarshal(data, &varApiMonitorGet200ResponseMonStatusFeatures)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMonitorGet200ResponseMonStatusFeatures(varApiMonitorGet200ResponseMonStatusFeatures)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "quorum_con")
+		delete(additionalProperties, "quorum_mon")
+		delete(additionalProperties, "required_con")
+		delete(additionalProperties, "required_mon")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

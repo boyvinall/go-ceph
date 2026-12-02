@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiUserUsernameChangePasswordPostRequest{}
 type ApiUserUsernameChangePasswordPostRequest struct {
 	NewPassword string `json:"new_password"`
 	OldPassword string `json:"old_password"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiUserUsernameChangePasswordPostRequest ApiUserUsernameChangePasswordPostRequest
@@ -106,6 +106,11 @@ func (o ApiUserUsernameChangePasswordPostRequest) ToMap() (map[string]interface{
 	toSerialize := map[string]interface{}{}
 	toSerialize["new_password"] = o.NewPassword
 	toSerialize["old_password"] = o.OldPassword
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiUserUsernameChangePasswordPostRequest) UnmarshalJSON(data []byte) (e
 
 	varApiUserUsernameChangePasswordPostRequest := _ApiUserUsernameChangePasswordPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiUserUsernameChangePasswordPostRequest)
+	err = json.Unmarshal(data, &varApiUserUsernameChangePasswordPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiUserUsernameChangePasswordPostRequest(varApiUserUsernameChangePasswordPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "new_password")
+		delete(additionalProperties, "old_password")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiSummaryGet200ResponseFinishedTasksInnerMetadata{}
 type ApiSummaryGet200ResponseFinishedTasksInnerMetadata struct {
 	// 
 	Pool int32 `json:"pool"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiSummaryGet200ResponseFinishedTasksInnerMetadata ApiSummaryGet200ResponseFinishedTasksInnerMetadata
@@ -80,6 +80,11 @@ func (o ApiSummaryGet200ResponseFinishedTasksInnerMetadata) MarshalJSON() ([]byt
 func (o ApiSummaryGet200ResponseFinishedTasksInnerMetadata) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["pool"] = o.Pool
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiSummaryGet200ResponseFinishedTasksInnerMetadata) UnmarshalJSON(data 
 
 	varApiSummaryGet200ResponseFinishedTasksInnerMetadata := _ApiSummaryGet200ResponseFinishedTasksInnerMetadata{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiSummaryGet200ResponseFinishedTasksInnerMetadata)
+	err = json.Unmarshal(data, &varApiSummaryGet200ResponseFinishedTasksInnerMetadata)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiSummaryGet200ResponseFinishedTasksInnerMetadata(varApiSummaryGet200ResponseFinishedTasksInnerMetadata)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pool")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

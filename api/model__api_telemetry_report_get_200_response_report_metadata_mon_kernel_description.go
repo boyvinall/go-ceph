@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadataMonKernelD
 type ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription struct {
 	// 
 	Var1SMPWedJul1195301UTC2020 int32 `json:"#1 SMP Wed Jul 1 19:53:01 UTC 2020"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription
@@ -80,6 +80,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription) Mars
 func (o ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["#1 SMP Wed Jul 1 19:53:01 UTC 2020"] = o.Var1SMPWedJul1195301UTC2020
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription) Unm
 
 	varApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription := _ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription(varApiTelemetryReportGet200ResponseReportMetadataMonKernelDescription)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "#1 SMP Wed Jul 1 19:53:01 UTC 2020")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

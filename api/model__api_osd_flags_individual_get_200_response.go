@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiOsdFlagsIndividualGet200Response struct {
 	Flags []string `json:"flags"`
 	// OSD ID
 	Osd int32 `json:"osd"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdFlagsIndividualGet200Response ApiOsdFlagsIndividualGet200Response
@@ -108,6 +108,11 @@ func (o ApiOsdFlagsIndividualGet200Response) ToMap() (map[string]interface{}, er
 	toSerialize := map[string]interface{}{}
 	toSerialize["flags"] = o.Flags
 	toSerialize["osd"] = o.Osd
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiOsdFlagsIndividualGet200Response) UnmarshalJSON(data []byte) (err er
 
 	varApiOsdFlagsIndividualGet200Response := _ApiOsdFlagsIndividualGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdFlagsIndividualGet200Response)
+	err = json.Unmarshal(data, &varApiOsdFlagsIndividualGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdFlagsIndividualGet200Response(varApiOsdFlagsIndividualGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "osd")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

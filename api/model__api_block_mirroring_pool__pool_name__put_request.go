@@ -20,7 +20,10 @@ var _ MappedNullable = &ApiBlockMirroringPoolPoolNamePutRequest{}
 // ApiBlockMirroringPoolPoolNamePutRequest struct for ApiBlockMirroringPoolPoolNamePutRequest
 type ApiBlockMirroringPoolPoolNamePutRequest struct {
 	MirrorMode *string `json:"mirror_mode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockMirroringPoolPoolNamePutRequest ApiBlockMirroringPoolPoolNamePutRequest
 
 // NewApiBlockMirroringPoolPoolNamePutRequest instantiates a new ApiBlockMirroringPoolPoolNamePutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiBlockMirroringPoolPoolNamePutRequest) ToMap() (map[string]interface{}
 	if !IsNil(o.MirrorMode) {
 		toSerialize["mirror_mode"] = o.MirrorMode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockMirroringPoolPoolNamePutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockMirroringPoolPoolNamePutRequest := _ApiBlockMirroringPoolPoolNamePutRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockMirroringPoolPoolNamePutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockMirroringPoolPoolNamePutRequest(varApiBlockMirroringPoolPoolNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mirror_mode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockMirroringPoolPoolNamePutRequest struct {

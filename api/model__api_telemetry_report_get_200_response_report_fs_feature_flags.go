@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiTelemetryReportGet200ResponseReportFsFeatureFlags struct {
 	EnableMultiple bool `json:"enable_multiple"`
 	// 
 	EverEnabledMultiple bool `json:"ever_enabled_multiple"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportFsFeatureFlags ApiTelemetryReportGet200ResponseReportFsFeatureFlags
@@ -108,6 +108,11 @@ func (o ApiTelemetryReportGet200ResponseReportFsFeatureFlags) ToMap() (map[strin
 	toSerialize := map[string]interface{}{}
 	toSerialize["enable_multiple"] = o.EnableMultiple
 	toSerialize["ever_enabled_multiple"] = o.EverEnabledMultiple
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiTelemetryReportGet200ResponseReportFsFeatureFlags) UnmarshalJSON(dat
 
 	varApiTelemetryReportGet200ResponseReportFsFeatureFlags := _ApiTelemetryReportGet200ResponseReportFsFeatureFlags{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportFsFeatureFlags)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportFsFeatureFlags)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportFsFeatureFlags(varApiTelemetryReportGet200ResponseReportFsFeatureFlags)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enable_multiple")
+		delete(additionalProperties, "ever_enabled_multiple")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiCephfsFsIdSnapshotPostRequest{}
 type ApiCephfsFsIdSnapshotPostRequest struct {
 	Name *string `json:"name,omitempty"`
 	Path string `json:"path"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdSnapshotPostRequest ApiCephfsFsIdSnapshotPostRequest
@@ -115,6 +115,11 @@ func (o ApiCephfsFsIdSnapshotPostRequest) ToMap() (map[string]interface{}, error
 		toSerialize["name"] = o.Name
 	}
 	toSerialize["path"] = o.Path
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *ApiCephfsFsIdSnapshotPostRequest) UnmarshalJSON(data []byte) (err error
 
 	varApiCephfsFsIdSnapshotPostRequest := _ApiCephfsFsIdSnapshotPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdSnapshotPostRequest)
+	err = json.Unmarshal(data, &varApiCephfsFsIdSnapshotPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdSnapshotPostRequest(varApiCephfsFsIdSnapshotPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "path")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

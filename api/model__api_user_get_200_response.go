@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -37,6 +36,7 @@ type ApiUserGet200Response struct {
 	Roles []string `json:"roles"`
 	// Username of the user
 	Username string `json:"username"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiUserGet200Response ApiUserGet200Response
@@ -276,6 +276,11 @@ func (o ApiUserGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["pwdUpdateRequired"] = o.PwdUpdateRequired
 	toSerialize["roles"] = o.Roles
 	toSerialize["username"] = o.Username
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -310,15 +315,27 @@ func (o *ApiUserGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiUserGet200Response := _ApiUserGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiUserGet200Response)
+	err = json.Unmarshal(data, &varApiUserGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiUserGet200Response(varApiUserGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "lastUpdate")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "pwdExpirationDate")
+		delete(additionalProperties, "pwdUpdateRequired")
+		delete(additionalProperties, "roles")
+		delete(additionalProperties, "username")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

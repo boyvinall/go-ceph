@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type ApiFeedbackPostRequest struct {
 	Project string `json:"project"`
 	Subject string `json:"subject"`
 	Tracker string `json:"tracker"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiFeedbackPostRequest ApiFeedbackPostRequest
@@ -196,6 +196,11 @@ func (o ApiFeedbackPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["project"] = o.Project
 	toSerialize["subject"] = o.Subject
 	toSerialize["tracker"] = o.Tracker
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -226,15 +231,24 @@ func (o *ApiFeedbackPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiFeedbackPostRequest := _ApiFeedbackPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiFeedbackPostRequest)
+	err = json.Unmarshal(data, &varApiFeedbackPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiFeedbackPostRequest(varApiFeedbackPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "api_key")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "project")
+		delete(additionalProperties, "subject")
+		delete(additionalProperties, "tracker")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

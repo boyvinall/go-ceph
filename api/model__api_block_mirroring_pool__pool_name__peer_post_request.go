@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiBlockMirroringPoolPoolNamePeerPostRequest struct {
 	ClusterName string `json:"cluster_name"`
 	Key *string `json:"key,omitempty"`
 	MonHost *string `json:"mon_host,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockMirroringPoolPoolNamePeerPostRequest ApiBlockMirroringPoolPoolNamePeerPostRequest
@@ -178,6 +178,11 @@ func (o ApiBlockMirroringPoolPoolNamePeerPostRequest) ToMap() (map[string]interf
 	if !IsNil(o.MonHost) {
 		toSerialize["mon_host"] = o.MonHost
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -206,15 +211,23 @@ func (o *ApiBlockMirroringPoolPoolNamePeerPostRequest) UnmarshalJSON(data []byte
 
 	varApiBlockMirroringPoolPoolNamePeerPostRequest := _ApiBlockMirroringPoolPoolNamePeerPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockMirroringPoolPoolNamePeerPostRequest)
+	err = json.Unmarshal(data, &varApiBlockMirroringPoolPoolNamePeerPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockMirroringPoolPoolNamePeerPostRequest(varApiBlockMirroringPoolPoolNamePeerPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "client_id")
+		delete(additionalProperties, "cluster_name")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "mon_host")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

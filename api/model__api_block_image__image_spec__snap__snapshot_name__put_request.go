@@ -21,7 +21,10 @@ var _ MappedNullable = &ApiBlockImageImageSpecSnapSnapshotNamePutRequest{}
 type ApiBlockImageImageSpecSnapSnapshotNamePutRequest struct {
 	IsProtected *bool `json:"is_protected,omitempty"`
 	NewSnapName *string `json:"new_snap_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockImageImageSpecSnapSnapshotNamePutRequest ApiBlockImageImageSpecSnapSnapshotNamePutRequest
 
 // NewApiBlockImageImageSpecSnapSnapshotNamePutRequest instantiates a new ApiBlockImageImageSpecSnapSnapshotNamePutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o ApiBlockImageImageSpecSnapSnapshotNamePutRequest) ToMap() (map[string]in
 	if !IsNil(o.NewSnapName) {
 		toSerialize["new_snap_name"] = o.NewSnapName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockImageImageSpecSnapSnapshotNamePutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockImageImageSpecSnapSnapshotNamePutRequest := _ApiBlockImageImageSpecSnapSnapshotNamePutRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecSnapSnapshotNamePutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockImageImageSpecSnapSnapshotNamePutRequest(varApiBlockImageImageSpecSnapSnapshotNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "is_protected")
+		delete(additionalProperties, "new_snap_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockImageImageSpecSnapSnapshotNamePutRequest struct {

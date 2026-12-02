@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner struct {
 	Nonce int32 `json:"nonce"`
 	// 
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner
@@ -136,6 +136,11 @@ func (o ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner) ToMap() (map[str
 	toSerialize["addr"] = o.Addr
 	toSerialize["nonce"] = o.Nonce
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner) UnmarshalJSON(d
 
 	varApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner := _ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner)
+	err = json.Unmarshal(data, &varApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner(varApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addr")
+		delete(additionalProperties, "nonce")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

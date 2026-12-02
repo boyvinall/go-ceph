@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -61,6 +60,7 @@ type ApiTelemetryReportGet200ResponseReportCrushTunables struct {
 	RequireFeatureTunables5 int32 `json:"require_feature_tunables5"`
 	// 
 	StrawCalcVersion int32 `json:"straw_calc_version"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportCrushTunables ApiTelemetryReportGet200ResponseReportCrushTunables
@@ -612,6 +612,11 @@ func (o ApiTelemetryReportGet200ResponseReportCrushTunables) ToMap() (map[string
 	toSerialize["require_feature_tunables3"] = o.RequireFeatureTunables3
 	toSerialize["require_feature_tunables5"] = o.RequireFeatureTunables5
 	toSerialize["straw_calc_version"] = o.StrawCalcVersion
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -658,15 +663,39 @@ func (o *ApiTelemetryReportGet200ResponseReportCrushTunables) UnmarshalJSON(data
 
 	varApiTelemetryReportGet200ResponseReportCrushTunables := _ApiTelemetryReportGet200ResponseReportCrushTunables{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportCrushTunables)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportCrushTunables)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportCrushTunables(varApiTelemetryReportGet200ResponseReportCrushTunables)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "allowed_bucket_algs")
+		delete(additionalProperties, "choose_local_fallback_tries")
+		delete(additionalProperties, "choose_local_tries")
+		delete(additionalProperties, "choose_total_tries")
+		delete(additionalProperties, "chooseleaf_descend_once")
+		delete(additionalProperties, "chooseleaf_stable")
+		delete(additionalProperties, "chooseleaf_vary_r")
+		delete(additionalProperties, "has_v2_rules")
+		delete(additionalProperties, "has_v3_rules")
+		delete(additionalProperties, "has_v4_buckets")
+		delete(additionalProperties, "has_v5_rules")
+		delete(additionalProperties, "legacy_tunables")
+		delete(additionalProperties, "minimum_required_version")
+		delete(additionalProperties, "optimal_tunables")
+		delete(additionalProperties, "profile")
+		delete(additionalProperties, "require_feature_tunables")
+		delete(additionalProperties, "require_feature_tunables2")
+		delete(additionalProperties, "require_feature_tunables3")
+		delete(additionalProperties, "require_feature_tunables5")
+		delete(additionalProperties, "straw_calc_version")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

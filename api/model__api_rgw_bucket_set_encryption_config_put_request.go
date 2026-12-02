@@ -32,7 +32,10 @@ type ApiRgwBucketSetEncryptionConfigPutRequest struct {
 	SecretPath *string `json:"secret_path,omitempty"`
 	SslCert *string `json:"ssl_cert,omitempty"`
 	Token *string `json:"token,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwBucketSetEncryptionConfigPutRequest ApiRgwBucketSetEncryptionConfigPutRequest
 
 // NewApiRgwBucketSetEncryptionConfigPutRequest instantiates a new ApiRgwBucketSetEncryptionConfigPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -524,7 +527,45 @@ func (o ApiRgwBucketSetEncryptionConfigPutRequest) ToMap() (map[string]interface
 	if !IsNil(o.Token) {
 		toSerialize["token"] = o.Token
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwBucketSetEncryptionConfigPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwBucketSetEncryptionConfigPutRequest := _ApiRgwBucketSetEncryptionConfigPutRequest{}
+
+	err = json.Unmarshal(data, &varApiRgwBucketSetEncryptionConfigPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwBucketSetEncryptionConfigPutRequest(varApiRgwBucketSetEncryptionConfigPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "auth_method")
+		delete(additionalProperties, "client_cert")
+		delete(additionalProperties, "client_key")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "encryption_type")
+		delete(additionalProperties, "kms_provider")
+		delete(additionalProperties, "namespace")
+		delete(additionalProperties, "owner")
+		delete(additionalProperties, "secret_engine")
+		delete(additionalProperties, "secret_path")
+		delete(additionalProperties, "ssl_cert")
+		delete(additionalProperties, "token")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwBucketSetEncryptionConfigPutRequest struct {

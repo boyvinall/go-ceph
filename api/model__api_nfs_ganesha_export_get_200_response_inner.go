@@ -40,7 +40,10 @@ type ApiNfsGaneshaExportGet200ResponseInner struct {
 	Squash *string `json:"squash,omitempty"`
 	// List of transport types
 	Transports []string `json:"transports,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiNfsGaneshaExportGet200ResponseInner ApiNfsGaneshaExportGet200ResponseInner
 
 // NewApiNfsGaneshaExportGet200ResponseInner instantiates a new ApiNfsGaneshaExportGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -454,7 +457,43 @@ func (o ApiNfsGaneshaExportGet200ResponseInner) ToMap() (map[string]interface{},
 	if !IsNil(o.Transports) {
 		toSerialize["transports"] = o.Transports
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiNfsGaneshaExportGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiNfsGaneshaExportGet200ResponseInner := _ApiNfsGaneshaExportGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiNfsGaneshaExportGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiNfsGaneshaExportGet200ResponseInner(varApiNfsGaneshaExportGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_type")
+		delete(additionalProperties, "clients")
+		delete(additionalProperties, "cluster_id")
+		delete(additionalProperties, "export_id")
+		delete(additionalProperties, "fsal")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "protocols")
+		delete(additionalProperties, "pseudo")
+		delete(additionalProperties, "security_label")
+		delete(additionalProperties, "squash")
+		delete(additionalProperties, "transports")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiNfsGaneshaExportGet200ResponseInner struct {

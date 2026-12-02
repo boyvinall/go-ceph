@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -33,6 +32,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartition
 	Size int32 `json:"size"`
 	// 
 	Start string `json:"start"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName
@@ -220,6 +220,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartit
 	toSerialize["sectorsize"] = o.Sectorsize
 	toSerialize["size"] = o.Size
 	toSerialize["start"] = o.Start
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -252,15 +257,25 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsParti
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName := _ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName(varApiHostHostnameInventoryGet200ResponseDevicesInnerSysApiPartitionsPartitionName)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "holders")
+		delete(additionalProperties, "human_readable_size")
+		delete(additionalProperties, "sectors")
+		delete(additionalProperties, "sectorsize")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "start")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

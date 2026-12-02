@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -33,6 +32,7 @@ type ApiPoolGet200ResponseInnerLastPgMergeMeta struct {
 	SourceVersion string `json:"source_version"`
 	// 
 	TargetVersion string `json:"target_version"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiPoolGet200ResponseInnerLastPgMergeMeta ApiPoolGet200ResponseInnerLastPgMergeMeta
@@ -220,6 +220,11 @@ func (o ApiPoolGet200ResponseInnerLastPgMergeMeta) ToMap() (map[string]interface
 	toSerialize["source_pgid"] = o.SourcePgid
 	toSerialize["source_version"] = o.SourceVersion
 	toSerialize["target_version"] = o.TargetVersion
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -252,15 +257,25 @@ func (o *ApiPoolGet200ResponseInnerLastPgMergeMeta) UnmarshalJSON(data []byte) (
 
 	varApiPoolGet200ResponseInnerLastPgMergeMeta := _ApiPoolGet200ResponseInnerLastPgMergeMeta{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiPoolGet200ResponseInnerLastPgMergeMeta)
+	err = json.Unmarshal(data, &varApiPoolGet200ResponseInnerLastPgMergeMeta)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiPoolGet200ResponseInnerLastPgMergeMeta(varApiPoolGet200ResponseInnerLastPgMergeMeta)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "last_epoch_clean")
+		delete(additionalProperties, "last_epoch_started")
+		delete(additionalProperties, "ready_epoch")
+		delete(additionalProperties, "source_pgid")
+		delete(additionalProperties, "source_version")
+		delete(additionalProperties, "target_version")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

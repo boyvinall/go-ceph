@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiCephfsSubvolumeSnapshotClonePostRequest struct {
 	SubvolName string `json:"subvol_name"`
 	TargetGroupName *string `json:"target_group_name,omitempty"`
 	VolName string `json:"vol_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsSubvolumeSnapshotClonePostRequest ApiCephfsSubvolumeSnapshotClonePostRequest
@@ -240,6 +240,11 @@ func (o ApiCephfsSubvolumeSnapshotClonePostRequest) ToMap() (map[string]interfac
 		toSerialize["target_group_name"] = o.TargetGroupName
 	}
 	toSerialize["vol_name"] = o.VolName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -270,15 +275,25 @@ func (o *ApiCephfsSubvolumeSnapshotClonePostRequest) UnmarshalJSON(data []byte) 
 
 	varApiCephfsSubvolumeSnapshotClonePostRequest := _ApiCephfsSubvolumeSnapshotClonePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsSubvolumeSnapshotClonePostRequest)
+	err = json.Unmarshal(data, &varApiCephfsSubvolumeSnapshotClonePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsSubvolumeSnapshotClonePostRequest(varApiCephfsSubvolumeSnapshotClonePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "clone_name")
+		delete(additionalProperties, "group_name")
+		delete(additionalProperties, "snap_name")
+		delete(additionalProperties, "subvol_name")
+		delete(additionalProperties, "target_group_name")
+		delete(additionalProperties, "vol_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

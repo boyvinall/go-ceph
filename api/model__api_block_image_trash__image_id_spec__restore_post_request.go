@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiBlockImageTrashImageIdSpecRestorePostRequest{}
 // ApiBlockImageTrashImageIdSpecRestorePostRequest struct for ApiBlockImageTrashImageIdSpecRestorePostRequest
 type ApiBlockImageTrashImageIdSpecRestorePostRequest struct {
 	NewImageName string `json:"new_image_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockImageTrashImageIdSpecRestorePostRequest ApiBlockImageTrashImageIdSpecRestorePostRequest
@@ -79,6 +79,11 @@ func (o ApiBlockImageTrashImageIdSpecRestorePostRequest) MarshalJSON() ([]byte, 
 func (o ApiBlockImageTrashImageIdSpecRestorePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["new_image_name"] = o.NewImageName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiBlockImageTrashImageIdSpecRestorePostRequest) UnmarshalJSON(data []b
 
 	varApiBlockImageTrashImageIdSpecRestorePostRequest := _ApiBlockImageTrashImageIdSpecRestorePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockImageTrashImageIdSpecRestorePostRequest)
+	err = json.Unmarshal(data, &varApiBlockImageTrashImageIdSpecRestorePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockImageTrashImageIdSpecRestorePostRequest(varApiBlockImageTrashImageIdSpecRestorePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "new_image_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

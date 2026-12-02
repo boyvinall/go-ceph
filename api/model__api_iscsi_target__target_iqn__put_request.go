@@ -27,7 +27,10 @@ type ApiIscsiTargetTargetIqnPutRequest struct {
 	NewTargetIqn *string `json:"new_target_iqn,omitempty"`
 	Portals *string `json:"portals,omitempty"`
 	TargetControls *string `json:"target_controls,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiIscsiTargetTargetIqnPutRequest ApiIscsiTargetTargetIqnPutRequest
 
 // NewApiIscsiTargetTargetIqnPutRequest instantiates a new ApiIscsiTargetTargetIqnPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -336,7 +339,40 @@ func (o ApiIscsiTargetTargetIqnPutRequest) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.TargetControls) {
 		toSerialize["target_controls"] = o.TargetControls
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiIscsiTargetTargetIqnPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiIscsiTargetTargetIqnPutRequest := _ApiIscsiTargetTargetIqnPutRequest{}
+
+	err = json.Unmarshal(data, &varApiIscsiTargetTargetIqnPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiIscsiTargetTargetIqnPutRequest(varApiIscsiTargetTargetIqnPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "acl_enabled")
+		delete(additionalProperties, "auth")
+		delete(additionalProperties, "clients")
+		delete(additionalProperties, "disks")
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "new_target_iqn")
+		delete(additionalProperties, "portals")
+		delete(additionalProperties, "target_controls")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiIscsiTargetTargetIqnPutRequest struct {

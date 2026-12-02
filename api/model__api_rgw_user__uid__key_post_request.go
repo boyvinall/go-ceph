@@ -25,7 +25,10 @@ type ApiRgwUserUidKeyPostRequest struct {
 	KeyType *string `json:"key_type,omitempty"`
 	SecretKey *string `json:"secret_key,omitempty"`
 	Subuser *string `json:"subuser,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwUserUidKeyPostRequest ApiRgwUserUidKeyPostRequest
 
 // NewApiRgwUserUidKeyPostRequest instantiates a new ApiRgwUserUidKeyPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -272,7 +275,38 @@ func (o ApiRgwUserUidKeyPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Subuser) {
 		toSerialize["subuser"] = o.Subuser
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwUserUidKeyPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwUserUidKeyPostRequest := _ApiRgwUserUidKeyPostRequest{}
+
+	err = json.Unmarshal(data, &varApiRgwUserUidKeyPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwUserUidKeyPostRequest(varApiRgwUserUidKeyPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_key")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "generate_key")
+		delete(additionalProperties, "key_type")
+		delete(additionalProperties, "secret_key")
+		delete(additionalProperties, "subuser")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwUserUidKeyPostRequest struct {

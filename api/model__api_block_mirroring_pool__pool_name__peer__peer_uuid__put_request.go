@@ -23,7 +23,10 @@ type ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest struct {
 	ClusterName *string `json:"cluster_name,omitempty"`
 	Key *string `json:"key,omitempty"`
 	MonHost *string `json:"mon_host,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest
 
 // NewApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest instantiates a new ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest) ToMap() (map[string
 	if !IsNil(o.MonHost) {
 		toSerialize["mon_host"] = o.MonHost
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest := _ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest(varApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "client_id")
+		delete(additionalProperties, "cluster_name")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "mon_host")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockMirroringPoolPoolNamePeerPeerUuidPutRequest struct {

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest struct {
 	ObjSize *int32 `json:"obj_size,omitempty"`
 	StripeCount *int32 `json:"stripe_count,omitempty"`
 	StripeUnit *string `json:"stripe_unit,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest
@@ -394,6 +394,11 @@ func (o ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest) ToMap() (map[str
 	if !IsNil(o.StripeUnit) {
 		toSerialize["stripe_unit"] = o.StripeUnit
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -422,15 +427,29 @@ func (o *ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest) UnmarshalJSON(d
 
 	varApiBlockImageImageSpecSnapSnapshotNameClonePostRequest := _ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockImageImageSpecSnapSnapshotNameClonePostRequest)
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecSnapSnapshotNameClonePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockImageImageSpecSnapSnapshotNameClonePostRequest(varApiBlockImageImageSpecSnapSnapshotNameClonePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "child_image_name")
+		delete(additionalProperties, "child_namespace")
+		delete(additionalProperties, "child_pool_name")
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "data_pool")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "obj_size")
+		delete(additionalProperties, "stripe_count")
+		delete(additionalProperties, "stripe_unit")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

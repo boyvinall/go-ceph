@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiBlockMirroringSiteNameGet200Response{}
 type ApiBlockMirroringSiteNameGet200Response struct {
 	// Site Name
 	SiteName string `json:"site_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockMirroringSiteNameGet200Response ApiBlockMirroringSiteNameGet200Response
@@ -80,6 +80,11 @@ func (o ApiBlockMirroringSiteNameGet200Response) MarshalJSON() ([]byte, error) {
 func (o ApiBlockMirroringSiteNameGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["site_name"] = o.SiteName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiBlockMirroringSiteNameGet200Response) UnmarshalJSON(data []byte) (er
 
 	varApiBlockMirroringSiteNameGet200Response := _ApiBlockMirroringSiteNameGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockMirroringSiteNameGet200Response)
+	err = json.Unmarshal(data, &varApiBlockMirroringSiteNameGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockMirroringSiteNameGet200Response(varApiBlockMirroringSiteNameGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "site_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

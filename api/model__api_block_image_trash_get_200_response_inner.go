@@ -25,7 +25,10 @@ type ApiBlockImageTrashGet200ResponseInner struct {
 	Status *int32 `json:"status,omitempty"`
 	// 
 	Value []string `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockImageTrashGet200ResponseInner ApiBlockImageTrashGet200ResponseInner
 
 // NewApiBlockImageTrashGet200ResponseInner instantiates a new ApiBlockImageTrashGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o ApiBlockImageTrashGet200ResponseInner) ToMap() (map[string]interface{}, 
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockImageTrashGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockImageTrashGet200ResponseInner := _ApiBlockImageTrashGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiBlockImageTrashGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockImageTrashGet200ResponseInner(varApiBlockImageTrashGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pool_name")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockImageTrashGet200ResponseInner struct {

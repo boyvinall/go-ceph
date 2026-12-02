@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiHealthMinimalGet200ResponseClientPerf struct {
 	WriteBytesSec int32 `json:"write_bytes_sec"`
 	// 
 	WriteOpPerSec int32 `json:"write_op_per_sec"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseClientPerf ApiHealthMinimalGet200ResponseClientPerf
@@ -192,6 +192,11 @@ func (o ApiHealthMinimalGet200ResponseClientPerf) ToMap() (map[string]interface{
 	toSerialize["recovering_bytes_per_sec"] = o.RecoveringBytesPerSec
 	toSerialize["write_bytes_sec"] = o.WriteBytesSec
 	toSerialize["write_op_per_sec"] = o.WriteOpPerSec
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *ApiHealthMinimalGet200ResponseClientPerf) UnmarshalJSON(data []byte) (e
 
 	varApiHealthMinimalGet200ResponseClientPerf := _ApiHealthMinimalGet200ResponseClientPerf{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseClientPerf)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseClientPerf)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseClientPerf(varApiHealthMinimalGet200ResponseClientPerf)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "read_bytes_sec")
+		delete(additionalProperties, "read_op_per_sec")
+		delete(additionalProperties, "recovering_bytes_per_sec")
+		delete(additionalProperties, "write_bytes_sec")
+		delete(additionalProperties, "write_op_per_sec")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

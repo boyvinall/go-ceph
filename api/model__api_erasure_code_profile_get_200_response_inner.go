@@ -31,7 +31,10 @@ type ApiErasureCodeProfileGet200ResponseInner struct {
 	Plugin *string `json:"plugin,omitempty"`
 	// 
 	Technique *string `json:"technique,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiErasureCodeProfileGet200ResponseInner ApiErasureCodeProfileGet200ResponseInner
 
 // NewApiErasureCodeProfileGet200ResponseInner instantiates a new ApiErasureCodeProfileGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o ApiErasureCodeProfileGet200ResponseInner) ToMap() (map[string]interface{
 	if !IsNil(o.Technique) {
 		toSerialize["technique"] = o.Technique
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiErasureCodeProfileGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiErasureCodeProfileGet200ResponseInner := _ApiErasureCodeProfileGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiErasureCodeProfileGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiErasureCodeProfileGet200ResponseInner(varApiErasureCodeProfileGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "crush-failure-domain")
+		delete(additionalProperties, "k")
+		delete(additionalProperties, "m")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "plugin")
+		delete(additionalProperties, "technique")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiErasureCodeProfileGet200ResponseInner struct {

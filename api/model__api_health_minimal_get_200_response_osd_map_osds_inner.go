@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiHealthMinimalGet200ResponseOsdMapOsdsInner struct {
 	In int32 `json:"in"`
 	// 
 	Up int32 `json:"up"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseOsdMapOsdsInner ApiHealthMinimalGet200ResponseOsdMapOsdsInner
@@ -108,6 +108,11 @@ func (o ApiHealthMinimalGet200ResponseOsdMapOsdsInner) ToMap() (map[string]inter
 	toSerialize := map[string]interface{}{}
 	toSerialize["in"] = o.In
 	toSerialize["up"] = o.Up
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiHealthMinimalGet200ResponseOsdMapOsdsInner) UnmarshalJSON(data []byt
 
 	varApiHealthMinimalGet200ResponseOsdMapOsdsInner := _ApiHealthMinimalGet200ResponseOsdMapOsdsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseOsdMapOsdsInner)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseOsdMapOsdsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseOsdMapOsdsInner(varApiHealthMinimalGet200ResponseOsdMapOsdsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "in")
+		delete(additionalProperties, "up")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

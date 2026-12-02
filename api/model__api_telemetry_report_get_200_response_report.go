@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -53,6 +52,7 @@ type ApiTelemetryReportGet200ResponseReport struct {
 	Rgw ApiTelemetryReportGet200ResponseReportRgw `json:"rgw"`
 	Services ApiTelemetryReportGet200ResponseReportServices `json:"services"`
 	Usage ApiTelemetryReportGet200ResponseReportUsage `json:"usage"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReport ApiTelemetryReportGet200ResponseReport
@@ -656,6 +656,11 @@ func (o ApiTelemetryReportGet200ResponseReport) ToMap() (map[string]interface{},
 	toSerialize["rgw"] = o.Rgw
 	toSerialize["services"] = o.Services
 	toSerialize["usage"] = o.Usage
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -704,15 +709,41 @@ func (o *ApiTelemetryReportGet200ResponseReport) UnmarshalJSON(data []byte) (err
 
 	varApiTelemetryReportGet200ResponseReport := _ApiTelemetryReportGet200ResponseReport{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReport)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReport)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReport(varApiTelemetryReportGet200ResponseReport)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "balancer")
+		delete(additionalProperties, "channels")
+		delete(additionalProperties, "channels_available")
+		delete(additionalProperties, "config")
+		delete(additionalProperties, "crashes")
+		delete(additionalProperties, "created")
+		delete(additionalProperties, "crush")
+		delete(additionalProperties, "fs")
+		delete(additionalProperties, "hosts")
+		delete(additionalProperties, "leaderboard")
+		delete(additionalProperties, "license")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "mon")
+		delete(additionalProperties, "osd")
+		delete(additionalProperties, "pools")
+		delete(additionalProperties, "rbd")
+		delete(additionalProperties, "report_id")
+		delete(additionalProperties, "report_timestamp")
+		delete(additionalProperties, "report_version")
+		delete(additionalProperties, "rgw")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiHostHostnameIdentifyDevicePostRequest{}
 type ApiHostHostnameIdentifyDevicePostRequest struct {
 	Device string `json:"device"`
 	Duration string `json:"duration"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameIdentifyDevicePostRequest ApiHostHostnameIdentifyDevicePostRequest
@@ -106,6 +106,11 @@ func (o ApiHostHostnameIdentifyDevicePostRequest) ToMap() (map[string]interface{
 	toSerialize := map[string]interface{}{}
 	toSerialize["device"] = o.Device
 	toSerialize["duration"] = o.Duration
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiHostHostnameIdentifyDevicePostRequest) UnmarshalJSON(data []byte) (e
 
 	varApiHostHostnameIdentifyDevicePostRequest := _ApiHostHostnameIdentifyDevicePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameIdentifyDevicePostRequest)
+	err = json.Unmarshal(data, &varApiHostHostnameIdentifyDevicePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameIdentifyDevicePostRequest(varApiHostHostnameIdentifyDevicePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "device")
+		delete(additionalProperties, "duration")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

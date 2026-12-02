@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiFeedbackApiKeyPostRequest{}
 // ApiFeedbackApiKeyPostRequest struct for ApiFeedbackApiKeyPostRequest
 type ApiFeedbackApiKeyPostRequest struct {
 	ApiKey string `json:"api_key"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiFeedbackApiKeyPostRequest ApiFeedbackApiKeyPostRequest
@@ -79,6 +79,11 @@ func (o ApiFeedbackApiKeyPostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiFeedbackApiKeyPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["api_key"] = o.ApiKey
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiFeedbackApiKeyPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiFeedbackApiKeyPostRequest := _ApiFeedbackApiKeyPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiFeedbackApiKeyPostRequest)
+	err = json.Unmarshal(data, &varApiFeedbackApiKeyPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiFeedbackApiKeyPostRequest(varApiFeedbackApiKeyPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "api_key")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -37,6 +36,7 @@ type ApiHostHostnameInventoryGet200ResponseDevicesInner struct {
 	// 
 	RejectedReasons []string `json:"rejected_reasons"`
 	SysApi ApiHostHostnameInventoryGet200ResponseDevicesInnerSysApi `json:"sys_api"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHostHostnameInventoryGet200ResponseDevicesInner ApiHostHostnameInventoryGet200ResponseDevicesInner
@@ -302,6 +302,11 @@ func (o ApiHostHostnameInventoryGet200ResponseDevicesInner) ToMap() (map[string]
 	toSerialize["path"] = o.Path
 	toSerialize["rejected_reasons"] = o.RejectedReasons
 	toSerialize["sys_api"] = o.SysApi
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -337,15 +342,28 @@ func (o *ApiHostHostnameInventoryGet200ResponseDevicesInner) UnmarshalJSON(data 
 
 	varApiHostHostnameInventoryGet200ResponseDevicesInner := _ApiHostHostnameInventoryGet200ResponseDevicesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHostHostnameInventoryGet200ResponseDevicesInner)
+	err = json.Unmarshal(data, &varApiHostHostnameInventoryGet200ResponseDevicesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHostHostnameInventoryGet200ResponseDevicesInner(varApiHostHostnameInventoryGet200ResponseDevicesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "available")
+		delete(additionalProperties, "device_id")
+		delete(additionalProperties, "human_readable_type")
+		delete(additionalProperties, "lsm_data")
+		delete(additionalProperties, "lvs")
+		delete(additionalProperties, "osd_ids")
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "rejected_reasons")
+		delete(additionalProperties, "sys_api")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

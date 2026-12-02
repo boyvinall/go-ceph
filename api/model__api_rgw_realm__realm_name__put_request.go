@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiRgwRealmRealmNamePutRequest{}
 type ApiRgwRealmRealmNamePutRequest struct {
 	Default *string `json:"default,omitempty"`
 	NewRealmName string `json:"new_realm_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwRealmRealmNamePutRequest ApiRgwRealmRealmNamePutRequest
@@ -119,6 +119,11 @@ func (o ApiRgwRealmRealmNamePutRequest) ToMap() (map[string]interface{}, error) 
 		toSerialize["default"] = o.Default
 	}
 	toSerialize["new_realm_name"] = o.NewRealmName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -146,15 +151,21 @@ func (o *ApiRgwRealmRealmNamePutRequest) UnmarshalJSON(data []byte) (err error) 
 
 	varApiRgwRealmRealmNamePutRequest := _ApiRgwRealmRealmNamePutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwRealmRealmNamePutRequest)
+	err = json.Unmarshal(data, &varApiRgwRealmRealmNamePutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwRealmRealmNamePutRequest(varApiRgwRealmRealmNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "new_realm_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

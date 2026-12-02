@@ -24,7 +24,10 @@ type ApiClusterUserPostRequest struct {
 	ImportData *string `json:"import_data,omitempty"`
 	// Entity to add
 	UserEntity *string `json:"user_entity,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiClusterUserPostRequest ApiClusterUserPostRequest
 
 // NewApiClusterUserPostRequest instantiates a new ApiClusterUserPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -166,7 +169,35 @@ func (o ApiClusterUserPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UserEntity) {
 		toSerialize["user_entity"] = o.UserEntity
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiClusterUserPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiClusterUserPostRequest := _ApiClusterUserPostRequest{}
+
+	err = json.Unmarshal(data, &varApiClusterUserPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiClusterUserPostRequest(varApiClusterUserPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "capabilities")
+		delete(additionalProperties, "import_data")
+		delete(additionalProperties, "user_entity")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiClusterUserPostRequest struct {

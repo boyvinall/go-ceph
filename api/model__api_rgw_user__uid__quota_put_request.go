@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type ApiRgwUserUidQuotaPutRequest struct {
 	MaxObjects string `json:"max_objects"`
 	MaxSizeKb int32 `json:"max_size_kb"`
 	QuotaType string `json:"quota_type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwUserUidQuotaPutRequest ApiRgwUserUidQuotaPutRequest
@@ -196,6 +196,11 @@ func (o ApiRgwUserUidQuotaPutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["max_objects"] = o.MaxObjects
 	toSerialize["max_size_kb"] = o.MaxSizeKb
 	toSerialize["quota_type"] = o.QuotaType
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -226,15 +231,24 @@ func (o *ApiRgwUserUidQuotaPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwUserUidQuotaPutRequest := _ApiRgwUserUidQuotaPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwUserUidQuotaPutRequest)
+	err = json.Unmarshal(data, &varApiRgwUserUidQuotaPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwUserUidQuotaPutRequest(varApiRgwUserUidQuotaPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "max_objects")
+		delete(additionalProperties, "max_size_kb")
+		delete(additionalProperties, "quota_type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

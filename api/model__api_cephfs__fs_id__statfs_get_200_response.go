@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiCephfsFsIdStatfsGet200Response struct {
 	Files int32 `json:"files"`
 	// 
 	Subdirs int32 `json:"subdirs"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdStatfsGet200Response ApiCephfsFsIdStatfsGet200Response
@@ -136,6 +136,11 @@ func (o ApiCephfsFsIdStatfsGet200Response) ToMap() (map[string]interface{}, erro
 	toSerialize["bytes"] = o.Bytes
 	toSerialize["files"] = o.Files
 	toSerialize["subdirs"] = o.Subdirs
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiCephfsFsIdStatfsGet200Response) UnmarshalJSON(data []byte) (err erro
 
 	varApiCephfsFsIdStatfsGet200Response := _ApiCephfsFsIdStatfsGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdStatfsGet200Response)
+	err = json.Unmarshal(data, &varApiCephfsFsIdStatfsGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdStatfsGet200Response(varApiCephfsFsIdStatfsGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bytes")
+		delete(additionalProperties, "files")
+		delete(additionalProperties, "subdirs")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

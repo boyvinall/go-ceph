@@ -27,7 +27,10 @@ type ApiUserPostRequest struct {
 	PwdUpdateRequired *bool `json:"pwdUpdateRequired,omitempty"`
 	Roles *string `json:"roles,omitempty"`
 	Username *string `json:"username,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiUserPostRequest ApiUserPostRequest
 
 // NewApiUserPostRequest instantiates a new ApiUserPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -344,7 +347,40 @@ func (o ApiUserPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Username) {
 		toSerialize["username"] = o.Username
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiUserPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiUserPostRequest := _ApiUserPostRequest{}
+
+	err = json.Unmarshal(data, &varApiUserPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiUserPostRequest(varApiUserPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "password")
+		delete(additionalProperties, "pwdExpirationDate")
+		delete(additionalProperties, "pwdUpdateRequired")
+		delete(additionalProperties, "roles")
+		delete(additionalProperties, "username")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiUserPostRequest struct {

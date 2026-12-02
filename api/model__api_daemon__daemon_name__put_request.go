@@ -21,7 +21,10 @@ var _ MappedNullable = &ApiDaemonDaemonNamePutRequest{}
 type ApiDaemonDaemonNamePutRequest struct {
 	Action *string `json:"action,omitempty"`
 	ContainerImage *string `json:"container_image,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiDaemonDaemonNamePutRequest ApiDaemonDaemonNamePutRequest
 
 // NewApiDaemonDaemonNamePutRequest instantiates a new ApiDaemonDaemonNamePutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -124,7 +127,34 @@ func (o ApiDaemonDaemonNamePutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ContainerImage) {
 		toSerialize["container_image"] = o.ContainerImage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiDaemonDaemonNamePutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiDaemonDaemonNamePutRequest := _ApiDaemonDaemonNamePutRequest{}
+
+	err = json.Unmarshal(data, &varApiDaemonDaemonNamePutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiDaemonDaemonNamePutRequest(varApiDaemonDaemonNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "action")
+		delete(additionalProperties, "container_image")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiDaemonDaemonNamePutRequest struct {

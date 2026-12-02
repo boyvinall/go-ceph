@@ -20,7 +20,10 @@ var _ MappedNullable = &ApiBlockImageTrashPurgePostRequest{}
 // ApiBlockImageTrashPurgePostRequest struct for ApiBlockImageTrashPurgePostRequest
 type ApiBlockImageTrashPurgePostRequest struct {
 	PoolName *string `json:"pool_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockImageTrashPurgePostRequest ApiBlockImageTrashPurgePostRequest
 
 // NewApiBlockImageTrashPurgePostRequest instantiates a new ApiBlockImageTrashPurgePostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiBlockImageTrashPurgePostRequest) ToMap() (map[string]interface{}, err
 	if !IsNil(o.PoolName) {
 		toSerialize["pool_name"] = o.PoolName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockImageTrashPurgePostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockImageTrashPurgePostRequest := _ApiBlockImageTrashPurgePostRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockImageTrashPurgePostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockImageTrashPurgePostRequest(varApiBlockImageTrashPurgePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pool_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockImageTrashPurgePostRequest struct {

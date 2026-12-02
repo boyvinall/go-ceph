@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -37,6 +36,7 @@ type ApiRgwBucketPostRequest struct {
 	Tags *string `json:"tags,omitempty"`
 	Uid string `json:"uid"`
 	Zonegroup *string `json:"zonegroup,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwBucketPostRequest ApiRgwBucketPostRequest
@@ -622,6 +622,11 @@ func (o ApiRgwBucketPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Zonegroup) {
 		toSerialize["zonegroup"] = o.Zonegroup
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -650,15 +655,35 @@ func (o *ApiRgwBucketPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwBucketPostRequest := _ApiRgwBucketPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwBucketPostRequest)
+	err = json.Unmarshal(data, &varApiRgwBucketPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwBucketPostRequest(varApiRgwBucketPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bucket")
+		delete(additionalProperties, "bucket_policy")
+		delete(additionalProperties, "canned_acl")
+		delete(additionalProperties, "daemon_name")
+		delete(additionalProperties, "encryption_state")
+		delete(additionalProperties, "encryption_type")
+		delete(additionalProperties, "key_id")
+		delete(additionalProperties, "lock_enabled")
+		delete(additionalProperties, "lock_mode")
+		delete(additionalProperties, "lock_retention_period_days")
+		delete(additionalProperties, "lock_retention_period_years")
+		delete(additionalProperties, "placement_target")
+		delete(additionalProperties, "replication")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "uid")
+		delete(additionalProperties, "zonegroup")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

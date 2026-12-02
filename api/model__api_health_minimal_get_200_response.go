@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type ApiHealthMinimalGet200Response struct {
 	Rgw int32 `json:"rgw"`
 	// 
 	ScrubStatus string `json:"scrub_status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200Response ApiHealthMinimalGet200Response
@@ -407,6 +407,11 @@ func (o ApiHealthMinimalGet200Response) ToMap() (map[string]interface{}, error) 
 	toSerialize["pools"] = o.Pools
 	toSerialize["rgw"] = o.Rgw
 	toSerialize["scrub_status"] = o.ScrubStatus
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -446,15 +451,32 @@ func (o *ApiHealthMinimalGet200Response) UnmarshalJSON(data []byte) (err error) 
 
 	varApiHealthMinimalGet200Response := _ApiHealthMinimalGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200Response)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200Response(varApiHealthMinimalGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "client_perf")
+		delete(additionalProperties, "df")
+		delete(additionalProperties, "fs_map")
+		delete(additionalProperties, "health")
+		delete(additionalProperties, "hosts")
+		delete(additionalProperties, "iscsi_daemons")
+		delete(additionalProperties, "mgr_map")
+		delete(additionalProperties, "mon_status")
+		delete(additionalProperties, "osd_map")
+		delete(additionalProperties, "pg_info")
+		delete(additionalProperties, "pools")
+		delete(additionalProperties, "rgw")
+		delete(additionalProperties, "scrub_status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

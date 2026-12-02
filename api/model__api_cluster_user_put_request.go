@@ -23,7 +23,10 @@ type ApiClusterUserPutRequest struct {
 	Capabilities []ApiClusterUserPutRequestCapabilitiesInner `json:"capabilities,omitempty"`
 	// Entity to edit
 	UserEntity *string `json:"user_entity,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiClusterUserPutRequest ApiClusterUserPutRequest
 
 // NewApiClusterUserPutRequest instantiates a new ApiClusterUserPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -126,7 +129,34 @@ func (o ApiClusterUserPutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UserEntity) {
 		toSerialize["user_entity"] = o.UserEntity
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiClusterUserPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiClusterUserPutRequest := _ApiClusterUserPutRequest{}
+
+	err = json.Unmarshal(data, &varApiClusterUserPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiClusterUserPutRequest(varApiClusterUserPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "capabilities")
+		delete(additionalProperties, "user_entity")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiClusterUserPutRequest struct {

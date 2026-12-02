@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiLogsAllGet200ResponseAuditLogInnerAddrs{}
 type ApiLogsAllGet200ResponseAuditLogInnerAddrs struct {
 	// 
 	Addrvec []ApiLogsAllGet200ResponseAuditLogInnerAddrsAddrvecInner `json:"addrvec"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiLogsAllGet200ResponseAuditLogInnerAddrs ApiLogsAllGet200ResponseAuditLogInnerAddrs
@@ -80,6 +80,11 @@ func (o ApiLogsAllGet200ResponseAuditLogInnerAddrs) MarshalJSON() ([]byte, error
 func (o ApiLogsAllGet200ResponseAuditLogInnerAddrs) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["addrvec"] = o.Addrvec
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiLogsAllGet200ResponseAuditLogInnerAddrs) UnmarshalJSON(data []byte) 
 
 	varApiLogsAllGet200ResponseAuditLogInnerAddrs := _ApiLogsAllGet200ResponseAuditLogInnerAddrs{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiLogsAllGet200ResponseAuditLogInnerAddrs)
+	err = json.Unmarshal(data, &varApiLogsAllGet200ResponseAuditLogInnerAddrs)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiLogsAllGet200ResponseAuditLogInnerAddrs(varApiLogsAllGet200ResponseAuditLogInnerAddrs)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "addrvec")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

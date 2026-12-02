@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiCephfsSubvolumePostRequest{}
 type ApiCephfsSubvolumePostRequest struct {
 	SubvolName string `json:"subvol_name"`
 	VolName string `json:"vol_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsSubvolumePostRequest ApiCephfsSubvolumePostRequest
@@ -106,6 +106,11 @@ func (o ApiCephfsSubvolumePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["subvol_name"] = o.SubvolName
 	toSerialize["vol_name"] = o.VolName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiCephfsSubvolumePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCephfsSubvolumePostRequest := _ApiCephfsSubvolumePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsSubvolumePostRequest)
+	err = json.Unmarshal(data, &varApiCephfsSubvolumePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsSubvolumePostRequest(varApiCephfsSubvolumePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "subvol_name")
+		delete(additionalProperties, "vol_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

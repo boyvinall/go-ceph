@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiAuthCheckPostRequest{}
 type ApiAuthCheckPostRequest struct {
 	// Authentication Token
 	Token string `json:"token"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiAuthCheckPostRequest ApiAuthCheckPostRequest
@@ -80,6 +80,11 @@ func (o ApiAuthCheckPostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiAuthCheckPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["token"] = o.Token
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiAuthCheckPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiAuthCheckPostRequest := _ApiAuthCheckPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiAuthCheckPostRequest)
+	err = json.Unmarshal(data, &varApiAuthCheckPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiAuthCheckPostRequest(varApiAuthCheckPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "token")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

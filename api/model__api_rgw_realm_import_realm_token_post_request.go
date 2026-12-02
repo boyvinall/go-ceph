@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiRgwRealmImportRealmTokenPostRequest struct {
 	Port string `json:"port"`
 	RealmToken string `json:"realm_token"`
 	ZoneName string `json:"zone_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwRealmImportRealmTokenPostRequest ApiRgwRealmImportRealmTokenPostRequest
@@ -169,6 +169,11 @@ func (o ApiRgwRealmImportRealmTokenPostRequest) ToMap() (map[string]interface{},
 	toSerialize["port"] = o.Port
 	toSerialize["realm_token"] = o.RealmToken
 	toSerialize["zone_name"] = o.ZoneName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -198,15 +203,23 @@ func (o *ApiRgwRealmImportRealmTokenPostRequest) UnmarshalJSON(data []byte) (err
 
 	varApiRgwRealmImportRealmTokenPostRequest := _ApiRgwRealmImportRealmTokenPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwRealmImportRealmTokenPostRequest)
+	err = json.Unmarshal(data, &varApiRgwRealmImportRealmTokenPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwRealmImportRealmTokenPostRequest(varApiRgwRealmImportRealmTokenPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "placement_spec")
+		delete(additionalProperties, "port")
+		delete(additionalProperties, "realm_token")
+		delete(additionalProperties, "zone_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiGrafanaUrlGet200Response{}
 type ApiGrafanaUrlGet200Response struct {
 	// grafana instance
 	Instance string `json:"instance"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiGrafanaUrlGet200Response ApiGrafanaUrlGet200Response
@@ -80,6 +80,11 @@ func (o ApiGrafanaUrlGet200Response) MarshalJSON() ([]byte, error) {
 func (o ApiGrafanaUrlGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["instance"] = o.Instance
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiGrafanaUrlGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiGrafanaUrlGet200Response := _ApiGrafanaUrlGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiGrafanaUrlGet200Response)
+	err = json.Unmarshal(data, &varApiGrafanaUrlGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiGrafanaUrlGet200Response(varApiGrafanaUrlGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "instance")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

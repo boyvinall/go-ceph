@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiRgwUserGet200Response{}
 type ApiRgwUserGet200Response struct {
 	// list of rgw users
 	ListOfUsers []string `json:"list_of_users"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwUserGet200Response ApiRgwUserGet200Response
@@ -80,6 +80,11 @@ func (o ApiRgwUserGet200Response) MarshalJSON() ([]byte, error) {
 func (o ApiRgwUserGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["list_of_users"] = o.ListOfUsers
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiRgwUserGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwUserGet200Response := _ApiRgwUserGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwUserGet200Response)
+	err = json.Unmarshal(data, &varApiRgwUserGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwUserGet200Response(varApiRgwUserGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "list_of_users")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiMonitorGet200ResponseInQuorumInnerStats{}
 type ApiMonitorGet200ResponseInQuorumInnerStats struct {
 	// 
 	NumSessions []int32 `json:"num_sessions"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiMonitorGet200ResponseInQuorumInnerStats ApiMonitorGet200ResponseInQuorumInnerStats
@@ -80,6 +80,11 @@ func (o ApiMonitorGet200ResponseInQuorumInnerStats) MarshalJSON() ([]byte, error
 func (o ApiMonitorGet200ResponseInQuorumInnerStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["num_sessions"] = o.NumSessions
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiMonitorGet200ResponseInQuorumInnerStats) UnmarshalJSON(data []byte) 
 
 	varApiMonitorGet200ResponseInQuorumInnerStats := _ApiMonitorGet200ResponseInQuorumInnerStats{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiMonitorGet200ResponseInQuorumInnerStats)
+	err = json.Unmarshal(data, &varApiMonitorGet200ResponseInQuorumInnerStats)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiMonitorGet200ResponseInQuorumInnerStats(varApiMonitorGet200ResponseInQuorumInnerStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "num_sessions")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

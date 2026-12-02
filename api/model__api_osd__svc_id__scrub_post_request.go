@@ -20,7 +20,10 @@ var _ MappedNullable = &ApiOsdSvcIdScrubPostRequest{}
 // ApiOsdSvcIdScrubPostRequest struct for ApiOsdSvcIdScrubPostRequest
 type ApiOsdSvcIdScrubPostRequest struct {
 	Deep *bool `json:"deep,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiOsdSvcIdScrubPostRequest ApiOsdSvcIdScrubPostRequest
 
 // NewApiOsdSvcIdScrubPostRequest instantiates a new ApiOsdSvcIdScrubPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -88,7 +91,33 @@ func (o ApiOsdSvcIdScrubPostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Deep) {
 		toSerialize["deep"] = o.Deep
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiOsdSvcIdScrubPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiOsdSvcIdScrubPostRequest := _ApiOsdSvcIdScrubPostRequest{}
+
+	err = json.Unmarshal(data, &varApiOsdSvcIdScrubPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOsdSvcIdScrubPostRequest(varApiOsdSvcIdScrubPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "deep")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiOsdSvcIdScrubPostRequest struct {

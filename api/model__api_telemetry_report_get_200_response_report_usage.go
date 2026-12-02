@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ApiTelemetryReportGet200ResponseReportUsage struct {
 	TotalBytes int32 `json:"total_bytes"`
 	// 
 	TotalUsedBytes int32 `json:"total_used_bytes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportUsage ApiTelemetryReportGet200ResponseReportUsage
@@ -192,6 +192,11 @@ func (o ApiTelemetryReportGet200ResponseReportUsage) ToMap() (map[string]interfa
 	toSerialize["total_avail_bytes"] = o.TotalAvailBytes
 	toSerialize["total_bytes"] = o.TotalBytes
 	toSerialize["total_used_bytes"] = o.TotalUsedBytes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *ApiTelemetryReportGet200ResponseReportUsage) UnmarshalJSON(data []byte)
 
 	varApiTelemetryReportGet200ResponseReportUsage := _ApiTelemetryReportGet200ResponseReportUsage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportUsage)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportUsage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportUsage(varApiTelemetryReportGet200ResponseReportUsage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pg_num")
+		delete(additionalProperties, "pools")
+		delete(additionalProperties, "total_avail_bytes")
+		delete(additionalProperties, "total_bytes")
+		delete(additionalProperties, "total_used_bytes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

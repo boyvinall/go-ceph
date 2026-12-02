@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ApiTelemetryReportGet200Response struct {
 	// 
 	DeviceReport string `json:"device_report"`
 	Report ApiTelemetryReportGet200ResponseReport `json:"report"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200Response ApiTelemetryReportGet200Response
@@ -107,6 +107,11 @@ func (o ApiTelemetryReportGet200Response) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["device_report"] = o.DeviceReport
 	toSerialize["report"] = o.Report
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ApiTelemetryReportGet200Response) UnmarshalJSON(data []byte) (err error
 
 	varApiTelemetryReportGet200Response := _ApiTelemetryReportGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200Response)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200Response(varApiTelemetryReportGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "device_report")
+		delete(additionalProperties, "report")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

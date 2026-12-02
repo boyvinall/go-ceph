@@ -20,7 +20,10 @@ var _ MappedNullable = &ApiBlockImageImageSpecMoveTrashPostRequest{}
 // ApiBlockImageImageSpecMoveTrashPostRequest struct for ApiBlockImageImageSpecMoveTrashPostRequest
 type ApiBlockImageImageSpecMoveTrashPostRequest struct {
 	Delay *int32 `json:"delay,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiBlockImageImageSpecMoveTrashPostRequest ApiBlockImageImageSpecMoveTrashPostRequest
 
 // NewApiBlockImageImageSpecMoveTrashPostRequest instantiates a new ApiBlockImageImageSpecMoveTrashPostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -88,7 +91,33 @@ func (o ApiBlockImageImageSpecMoveTrashPostRequest) ToMap() (map[string]interfac
 	if !IsNil(o.Delay) {
 		toSerialize["delay"] = o.Delay
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiBlockImageImageSpecMoveTrashPostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiBlockImageImageSpecMoveTrashPostRequest := _ApiBlockImageImageSpecMoveTrashPostRequest{}
+
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecMoveTrashPostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiBlockImageImageSpecMoveTrashPostRequest(varApiBlockImageImageSpecMoveTrashPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "delay")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiBlockImageImageSpecMoveTrashPostRequest struct {

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiCephfsFsIdRenamePathPutRequest{}
 type ApiCephfsFsIdRenamePathPutRequest struct {
 	DstPath string `json:"dst_path"`
 	SrcPath string `json:"src_path"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdRenamePathPutRequest ApiCephfsFsIdRenamePathPutRequest
@@ -106,6 +106,11 @@ func (o ApiCephfsFsIdRenamePathPutRequest) ToMap() (map[string]interface{}, erro
 	toSerialize := map[string]interface{}{}
 	toSerialize["dst_path"] = o.DstPath
 	toSerialize["src_path"] = o.SrcPath
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiCephfsFsIdRenamePathPutRequest) UnmarshalJSON(data []byte) (err erro
 
 	varApiCephfsFsIdRenamePathPutRequest := _ApiCephfsFsIdRenamePathPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdRenamePathPutRequest)
+	err = json.Unmarshal(data, &varApiCephfsFsIdRenamePathPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdRenamePathPutRequest(varApiCephfsFsIdRenamePathPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dst_path")
+		delete(additionalProperties, "src_path")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

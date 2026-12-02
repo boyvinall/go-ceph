@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiPerfCountersGet200ResponseMonA{}
 // ApiPerfCountersGet200ResponseMonA Service ID
 type ApiPerfCountersGet200ResponseMonA struct {
 	CacheBytes ApiPerfCountersGet200ResponseMonACacheBytes `json:".cache_bytes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiPerfCountersGet200ResponseMonA ApiPerfCountersGet200ResponseMonA
@@ -79,6 +79,11 @@ func (o ApiPerfCountersGet200ResponseMonA) MarshalJSON() ([]byte, error) {
 func (o ApiPerfCountersGet200ResponseMonA) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize[".cache_bytes"] = o.CacheBytes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiPerfCountersGet200ResponseMonA) UnmarshalJSON(data []byte) (err erro
 
 	varApiPerfCountersGet200ResponseMonA := _ApiPerfCountersGet200ResponseMonA{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiPerfCountersGet200ResponseMonA)
+	err = json.Unmarshal(data, &varApiPerfCountersGet200ResponseMonA)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiPerfCountersGet200ResponseMonA(varApiPerfCountersGet200ResponseMonA)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, ".cache_bytes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

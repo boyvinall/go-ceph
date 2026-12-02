@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiTelemetryReportGet200ResponseReportMetadataMonKernelV
 type ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion struct {
 	// 
 	Var577200Fc32X8664 int32 `json:"5.7.7-200.fc32.x86_64"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion
@@ -80,6 +80,11 @@ func (o ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion) MarshalJ
 func (o ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["5.7.7-200.fc32.x86_64"] = o.Var577200Fc32X8664
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion) Unmarsh
 
 	varApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion := _ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion(varApiTelemetryReportGet200ResponseReportMetadataMonKernelVersion)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "5.7.7-200.fc32.x86_64")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

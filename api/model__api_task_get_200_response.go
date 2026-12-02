@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiTaskGet200Response struct {
 	ExecutingTasks string `json:"executing_tasks"`
 	// 
 	FinishedTasks []ApiTaskGet200ResponseFinishedTasksInner `json:"finished_tasks"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTaskGet200Response ApiTaskGet200Response
@@ -108,6 +108,11 @@ func (o ApiTaskGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["executing_tasks"] = o.ExecutingTasks
 	toSerialize["finished_tasks"] = o.FinishedTasks
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiTaskGet200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiTaskGet200Response := _ApiTaskGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTaskGet200Response)
+	err = json.Unmarshal(data, &varApiTaskGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTaskGet200Response(varApiTaskGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "executing_tasks")
+		delete(additionalProperties, "finished_tasks")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

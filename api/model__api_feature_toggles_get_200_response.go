@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type ApiFeatureTogglesGet200Response struct {
 	Rbd bool `json:"rbd"`
 	// 
 	Rgw bool `json:"rgw"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiFeatureTogglesGet200Response ApiFeatureTogglesGet200Response
@@ -248,6 +248,11 @@ func (o ApiFeatureTogglesGet200Response) ToMap() (map[string]interface{}, error)
 	toSerialize["nfs"] = o.Nfs
 	toSerialize["rbd"] = o.Rbd
 	toSerialize["rgw"] = o.Rgw
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -281,15 +286,26 @@ func (o *ApiFeatureTogglesGet200Response) UnmarshalJSON(data []byte) (err error)
 
 	varApiFeatureTogglesGet200Response := _ApiFeatureTogglesGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiFeatureTogglesGet200Response)
+	err = json.Unmarshal(data, &varApiFeatureTogglesGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiFeatureTogglesGet200Response(varApiFeatureTogglesGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cephfs")
+		delete(additionalProperties, "dashboard")
+		delete(additionalProperties, "iscsi")
+		delete(additionalProperties, "mirroring")
+		delete(additionalProperties, "nfs")
+		delete(additionalProperties, "rbd")
+		delete(additionalProperties, "rgw")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

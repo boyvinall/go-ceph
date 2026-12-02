@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiRgwRolesPutRequest{}
 type ApiRgwRolesPutRequest struct {
 	MaxSessionDuration string `json:"max_session_duration"`
 	RoleName string `json:"role_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwRolesPutRequest ApiRgwRolesPutRequest
@@ -106,6 +106,11 @@ func (o ApiRgwRolesPutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["max_session_duration"] = o.MaxSessionDuration
 	toSerialize["role_name"] = o.RoleName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiRgwRolesPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwRolesPutRequest := _ApiRgwRolesPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwRolesPutRequest)
+	err = json.Unmarshal(data, &varApiRgwRolesPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwRolesPutRequest(varApiRgwRolesPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "max_session_duration")
+		delete(additionalProperties, "role_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

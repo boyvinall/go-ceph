@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -78,6 +77,7 @@ type ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap struct {
 	Tableserver int32 `json:"tableserver"`
 	// 
 	Up string `json:"up"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap
@@ -863,6 +863,11 @@ func (o ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap) ToMap() (map[
 	toSerialize["stopped"] = o.Stopped
 	toSerialize["tableserver"] = o.Tableserver
 	toSerialize["up"] = o.Up
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -918,15 +923,48 @@ func (o *ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap) UnmarshalJSO
 
 	varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap := _ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap(varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmap)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "balancer")
+		delete(additionalProperties, "btime")
+		delete(additionalProperties, "compat")
+		delete(additionalProperties, "created")
+		delete(additionalProperties, "damaged")
+		delete(additionalProperties, "data_pools")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "epoch")
+		delete(additionalProperties, "ever_allowed_features")
+		delete(additionalProperties, "explicitly_allowed_features")
+		delete(additionalProperties, "failed")
+		delete(additionalProperties, "flags")
+		delete(additionalProperties, "fs_name")
+		delete(additionalProperties, "in")
+		delete(additionalProperties, "info")
+		delete(additionalProperties, "last_failure")
+		delete(additionalProperties, "last_failure_osd_epoch")
+		delete(additionalProperties, "max_file_size")
+		delete(additionalProperties, "max_mds")
+		delete(additionalProperties, "metadata_pool")
+		delete(additionalProperties, "modified")
+		delete(additionalProperties, "required_client_features")
+		delete(additionalProperties, "root")
+		delete(additionalProperties, "session_autoclose")
+		delete(additionalProperties, "session_timeout")
+		delete(additionalProperties, "standby_count_wanted")
+		delete(additionalProperties, "stopped")
+		delete(additionalProperties, "tableserver")
+		delete(additionalProperties, "up")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

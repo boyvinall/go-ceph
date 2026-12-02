@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiBlockMirroringPoolPoolNameGet200Response{}
 type ApiBlockMirroringPoolPoolNameGet200Response struct {
 	// Mirror Mode
 	MirrorMode string `json:"mirror_mode"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockMirroringPoolPoolNameGet200Response ApiBlockMirroringPoolPoolNameGet200Response
@@ -80,6 +80,11 @@ func (o ApiBlockMirroringPoolPoolNameGet200Response) MarshalJSON() ([]byte, erro
 func (o ApiBlockMirroringPoolPoolNameGet200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["mirror_mode"] = o.MirrorMode
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiBlockMirroringPoolPoolNameGet200Response) UnmarshalJSON(data []byte)
 
 	varApiBlockMirroringPoolPoolNameGet200Response := _ApiBlockMirroringPoolPoolNameGet200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockMirroringPoolPoolNameGet200Response)
+	err = json.Unmarshal(data, &varApiBlockMirroringPoolPoolNameGet200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockMirroringPoolPoolNameGet200Response(varApiBlockMirroringPoolPoolNameGet200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mirror_mode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

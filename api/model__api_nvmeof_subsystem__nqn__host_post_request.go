@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiNvmeofSubsystemNqnHostPostRequest struct {
 	GwGroup *string `json:"gw_group,omitempty"`
 	// NVMeoF host NQN. Use \"*\" to allow any host.
 	HostNqn string `json:"host_nqn"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNvmeofSubsystemNqnHostPostRequest ApiNvmeofSubsystemNqnHostPostRequest
@@ -117,6 +117,11 @@ func (o ApiNvmeofSubsystemNqnHostPostRequest) ToMap() (map[string]interface{}, e
 		toSerialize["gw_group"] = o.GwGroup
 	}
 	toSerialize["host_nqn"] = o.HostNqn
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *ApiNvmeofSubsystemNqnHostPostRequest) UnmarshalJSON(data []byte) (err e
 
 	varApiNvmeofSubsystemNqnHostPostRequest := _ApiNvmeofSubsystemNqnHostPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNvmeofSubsystemNqnHostPostRequest)
+	err = json.Unmarshal(data, &varApiNvmeofSubsystemNqnHostPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNvmeofSubsystemNqnHostPostRequest(varApiNvmeofSubsystemNqnHostPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "gw_group")
+		delete(additionalProperties, "host_nqn")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

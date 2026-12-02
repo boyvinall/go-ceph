@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type ApiTelemetryReportGet200ResponseReportMon struct {
 	V1AddrMons int32 `json:"v1_addr_mons"`
 	// 
 	V2AddrMons int32 `json:"v2_addr_mons"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportMon ApiTelemetryReportGet200ResponseReportMon
@@ -247,6 +247,11 @@ func (o ApiTelemetryReportGet200ResponseReportMon) ToMap() (map[string]interface
 	toSerialize["min_mon_release"] = o.MinMonRelease
 	toSerialize["v1_addr_mons"] = o.V1AddrMons
 	toSerialize["v2_addr_mons"] = o.V2AddrMons
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -280,15 +285,26 @@ func (o *ApiTelemetryReportGet200ResponseReportMon) UnmarshalJSON(data []byte) (
 
 	varApiTelemetryReportGet200ResponseReportMon := _ApiTelemetryReportGet200ResponseReportMon{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportMon)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportMon)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportMon(varApiTelemetryReportGet200ResponseReportMon)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "ipv4_addr_mons")
+		delete(additionalProperties, "ipv6_addr_mons")
+		delete(additionalProperties, "min_mon_release")
+		delete(additionalProperties, "v1_addr_mons")
+		delete(additionalProperties, "v2_addr_mons")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

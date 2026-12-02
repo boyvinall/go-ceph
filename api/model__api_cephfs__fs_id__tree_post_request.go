@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiCephfsFsIdTreePostRequest{}
 // ApiCephfsFsIdTreePostRequest struct for ApiCephfsFsIdTreePostRequest
 type ApiCephfsFsIdTreePostRequest struct {
 	Path string `json:"path"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsFsIdTreePostRequest ApiCephfsFsIdTreePostRequest
@@ -79,6 +79,11 @@ func (o ApiCephfsFsIdTreePostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiCephfsFsIdTreePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["path"] = o.Path
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiCephfsFsIdTreePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCephfsFsIdTreePostRequest := _ApiCephfsFsIdTreePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsFsIdTreePostRequest)
+	err = json.Unmarshal(data, &varApiCephfsFsIdTreePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsFsIdTreePostRequest(varApiCephfsFsIdTreePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "path")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

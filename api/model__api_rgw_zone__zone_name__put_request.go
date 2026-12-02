@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type ApiRgwZoneZoneNamePutRequest struct {
 	StorageClass *string `json:"storage_class,omitempty"`
 	ZoneEndpoints *string `json:"zone_endpoints,omitempty"`
 	ZonegroupName string `json:"zonegroup_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiRgwZoneZoneNamePutRequest ApiRgwZoneZoneNamePutRequest
@@ -586,6 +586,11 @@ func (o ApiRgwZoneZoneNamePutRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["zone_endpoints"] = o.ZoneEndpoints
 	}
 	toSerialize["zonegroup_name"] = o.ZonegroupName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -614,15 +619,33 @@ func (o *ApiRgwZoneZoneNamePutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiRgwZoneZoneNamePutRequest := _ApiRgwZoneZoneNamePutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiRgwZoneZoneNamePutRequest)
+	err = json.Unmarshal(data, &varApiRgwZoneZoneNamePutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiRgwZoneZoneNamePutRequest(varApiRgwZoneZoneNamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "access_key")
+		delete(additionalProperties, "compression")
+		delete(additionalProperties, "data_extra_pool")
+		delete(additionalProperties, "data_pool")
+		delete(additionalProperties, "data_pool_class")
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "index_pool")
+		delete(additionalProperties, "master")
+		delete(additionalProperties, "new_zone_name")
+		delete(additionalProperties, "placement_target")
+		delete(additionalProperties, "secret_key")
+		delete(additionalProperties, "storage_class")
+		delete(additionalProperties, "zone_endpoints")
+		delete(additionalProperties, "zonegroup_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

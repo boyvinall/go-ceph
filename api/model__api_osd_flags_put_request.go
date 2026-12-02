@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiOsdFlagsPutRequest{}
 type ApiOsdFlagsPutRequest struct {
 	// List of flags to set. The flags `recovery_deletes`, `sortbitwise` and `pglog_hardlimit` cannot be unset. Additionally `purged_snapshots` cannot even be set.
 	Flags []string `json:"flags"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiOsdFlagsPutRequest ApiOsdFlagsPutRequest
@@ -80,6 +80,11 @@ func (o ApiOsdFlagsPutRequest) MarshalJSON() ([]byte, error) {
 func (o ApiOsdFlagsPutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["flags"] = o.Flags
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiOsdFlagsPutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiOsdFlagsPutRequest := _ApiOsdFlagsPutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiOsdFlagsPutRequest)
+	err = json.Unmarshal(data, &varApiOsdFlagsPutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiOsdFlagsPutRequest(varApiOsdFlagsPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "flags")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

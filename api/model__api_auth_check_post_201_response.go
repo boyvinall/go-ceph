@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ApiAuthCheckPost201Response struct {
 	Sso bool `json:"sso"`
 	// Username
 	Username string `json:"username"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiAuthCheckPost201Response ApiAuthCheckPost201Response
@@ -163,6 +163,11 @@ func (o ApiAuthCheckPost201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["pwdUpdateRequired"] = o.PwdUpdateRequired
 	toSerialize["sso"] = o.Sso
 	toSerialize["username"] = o.Username
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -193,15 +198,23 @@ func (o *ApiAuthCheckPost201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varApiAuthCheckPost201Response := _ApiAuthCheckPost201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiAuthCheckPost201Response)
+	err = json.Unmarshal(data, &varApiAuthCheckPost201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiAuthCheckPost201Response(varApiAuthCheckPost201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "permissions")
+		delete(additionalProperties, "pwdUpdateRequired")
+		delete(additionalProperties, "sso")
+		delete(additionalProperties, "username")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

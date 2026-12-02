@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type ApiTaskGet200ResponseFinishedTasksInner struct {
 	RetValue bool `json:"ret_value"`
 	// 
 	Success bool `json:"success"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTaskGet200ResponseFinishedTasksInner ApiTaskGet200ResponseFinishedTasksInner
@@ -303,6 +303,11 @@ func (o ApiTaskGet200ResponseFinishedTasksInner) ToMap() (map[string]interface{}
 	toSerialize["progress"] = o.Progress
 	toSerialize["ret_value"] = o.RetValue
 	toSerialize["success"] = o.Success
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -338,15 +343,28 @@ func (o *ApiTaskGet200ResponseFinishedTasksInner) UnmarshalJSON(data []byte) (er
 
 	varApiTaskGet200ResponseFinishedTasksInner := _ApiTaskGet200ResponseFinishedTasksInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTaskGet200ResponseFinishedTasksInner)
+	err = json.Unmarshal(data, &varApiTaskGet200ResponseFinishedTasksInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTaskGet200ResponseFinishedTasksInner(varApiTaskGet200ResponseFinishedTasksInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "begin_time")
+		delete(additionalProperties, "duration")
+		delete(additionalProperties, "end_time")
+		delete(additionalProperties, "exception")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "progress")
+		delete(additionalProperties, "ret_value")
+		delete(additionalProperties, "success")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiTelemetryReportGet200ResponseReportRbd struct {
 	NumImagesByPool []int32 `json:"num_images_by_pool"`
 	// 
 	NumPools int32 `json:"num_pools"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportRbd ApiTelemetryReportGet200ResponseReportRbd
@@ -136,6 +136,11 @@ func (o ApiTelemetryReportGet200ResponseReportRbd) ToMap() (map[string]interface
 	toSerialize["mirroring_by_pool"] = o.MirroringByPool
 	toSerialize["num_images_by_pool"] = o.NumImagesByPool
 	toSerialize["num_pools"] = o.NumPools
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiTelemetryReportGet200ResponseReportRbd) UnmarshalJSON(data []byte) (
 
 	varApiTelemetryReportGet200ResponseReportRbd := _ApiTelemetryReportGet200ResponseReportRbd{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportRbd)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportRbd)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportRbd(varApiTelemetryReportGet200ResponseReportRbd)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mirroring_by_pool")
+		delete(additionalProperties, "num_images_by_pool")
+		delete(additionalProperties, "num_pools")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

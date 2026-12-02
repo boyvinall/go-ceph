@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type ApiBlockImagePostRequest struct {
 	Size int32 `json:"size"`
 	StripeCount *int32 `json:"stripe_count,omitempty"`
 	StripeUnit *string `json:"stripe_unit,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockImagePostRequest ApiBlockImagePostRequest
@@ -497,6 +497,11 @@ func (o ApiBlockImagePostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StripeUnit) {
 		toSerialize["stripe_unit"] = o.StripeUnit
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -526,15 +531,32 @@ func (o *ApiBlockImagePostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiBlockImagePostRequest := _ApiBlockImagePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockImagePostRequest)
+	err = json.Unmarshal(data, &varApiBlockImagePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockImagePostRequest(varApiBlockImagePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "data_pool")
+		delete(additionalProperties, "features")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "mirror_mode")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "namespace")
+		delete(additionalProperties, "obj_size")
+		delete(additionalProperties, "pool_name")
+		delete(additionalProperties, "schedule_interval")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "stripe_count")
+		delete(additionalProperties, "stripe_unit")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiErasureCodeProfilePostRequest{}
 // ApiErasureCodeProfilePostRequest struct for ApiErasureCodeProfilePostRequest
 type ApiErasureCodeProfilePostRequest struct {
 	Name string `json:"name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiErasureCodeProfilePostRequest ApiErasureCodeProfilePostRequest
@@ -79,6 +79,11 @@ func (o ApiErasureCodeProfilePostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiErasureCodeProfilePostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiErasureCodeProfilePostRequest) UnmarshalJSON(data []byte) (err error
 
 	varApiErasureCodeProfilePostRequest := _ApiErasureCodeProfilePostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiErasureCodeProfilePostRequest)
+	err = json.Unmarshal(data, &varApiErasureCodeProfilePostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiErasureCodeProfilePostRequest(varApiErasureCodeProfilePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

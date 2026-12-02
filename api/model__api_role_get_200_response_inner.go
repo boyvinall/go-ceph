@@ -26,7 +26,10 @@ type ApiRoleGet200ResponseInner struct {
 	ScopesPermissions *ApiRoleGet200ResponseInnerScopesPermissions `json:"scopes_permissions,omitempty"`
 	// 
 	System *bool `json:"system,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRoleGet200ResponseInner ApiRoleGet200ResponseInner
 
 // NewApiRoleGet200ResponseInner instantiates a new ApiRoleGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -195,7 +198,36 @@ func (o ApiRoleGet200ResponseInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.System) {
 		toSerialize["system"] = o.System
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRoleGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiRoleGet200ResponseInner := _ApiRoleGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiRoleGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRoleGet200ResponseInner(varApiRoleGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "scopes_permissions")
+		delete(additionalProperties, "system")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRoleGet200ResponseInner struct {

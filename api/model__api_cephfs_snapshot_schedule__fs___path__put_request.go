@@ -23,7 +23,10 @@ type ApiCephfsSnapshotScheduleFsPathPutRequest struct {
 	RetentionToAdd *string `json:"retention_to_add,omitempty"`
 	RetentionToRemove *string `json:"retention_to_remove,omitempty"`
 	Subvol *string `json:"subvol,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiCephfsSnapshotScheduleFsPathPutRequest ApiCephfsSnapshotScheduleFsPathPutRequest
 
 // NewApiCephfsSnapshotScheduleFsPathPutRequest instantiates a new ApiCephfsSnapshotScheduleFsPathPutRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o ApiCephfsSnapshotScheduleFsPathPutRequest) ToMap() (map[string]interface
 	if !IsNil(o.Subvol) {
 		toSerialize["subvol"] = o.Subvol
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiCephfsSnapshotScheduleFsPathPutRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiCephfsSnapshotScheduleFsPathPutRequest := _ApiCephfsSnapshotScheduleFsPathPutRequest{}
+
+	err = json.Unmarshal(data, &varApiCephfsSnapshotScheduleFsPathPutRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiCephfsSnapshotScheduleFsPathPutRequest(varApiCephfsSnapshotScheduleFsPathPutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "retention_to_add")
+		delete(additionalProperties, "retention_to_remove")
+		delete(additionalProperties, "subvol")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiCephfsSnapshotScheduleFsPathPutRequest struct {

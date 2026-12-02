@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ApiCephfsRenamePutRequest struct {
 	Name string `json:"name"`
 	// New FS Name
 	NewName string `json:"new_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiCephfsRenamePutRequest ApiCephfsRenamePutRequest
@@ -108,6 +108,11 @@ func (o ApiCephfsRenamePutRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["new_name"] = o.NewName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *ApiCephfsRenamePutRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiCephfsRenamePutRequest := _ApiCephfsRenamePutRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiCephfsRenamePutRequest)
+	err = json.Unmarshal(data, &varApiCephfsRenamePutRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiCephfsRenamePutRequest(varApiCephfsRenamePutRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "new_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

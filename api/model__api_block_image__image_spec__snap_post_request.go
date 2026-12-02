@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ApiBlockImageImageSpecSnapPostRequest{}
 type ApiBlockImageImageSpecSnapPostRequest struct {
 	MirrorImageSnapshot string `json:"mirrorImageSnapshot"`
 	SnapshotName string `json:"snapshot_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiBlockImageImageSpecSnapPostRequest ApiBlockImageImageSpecSnapPostRequest
@@ -106,6 +106,11 @@ func (o ApiBlockImageImageSpecSnapPostRequest) ToMap() (map[string]interface{}, 
 	toSerialize := map[string]interface{}{}
 	toSerialize["mirrorImageSnapshot"] = o.MirrorImageSnapshot
 	toSerialize["snapshot_name"] = o.SnapshotName
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiBlockImageImageSpecSnapPostRequest) UnmarshalJSON(data []byte) (err 
 
 	varApiBlockImageImageSpecSnapPostRequest := _ApiBlockImageImageSpecSnapPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBlockImageImageSpecSnapPostRequest)
+	err = json.Unmarshal(data, &varApiBlockImageImageSpecSnapPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiBlockImageImageSpecSnapPostRequest(varApiBlockImageImageSpecSnapPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mirrorImageSnapshot")
+		delete(additionalProperties, "snapshot_name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

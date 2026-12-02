@@ -22,7 +22,10 @@ type ApiRolePostRequest struct {
 	Description *string `json:"description,omitempty"`
 	Name *string `json:"name,omitempty"`
 	ScopesPermissions *string `json:"scopes_permissions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRolePostRequest ApiRolePostRequest
 
 // NewApiRolePostRequest instantiates a new ApiRolePostRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o ApiRolePostRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ScopesPermissions) {
 		toSerialize["scopes_permissions"] = o.ScopesPermissions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRolePostRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiRolePostRequest := _ApiRolePostRequest{}
+
+	err = json.Unmarshal(data, &varApiRolePostRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRolePostRequest(varApiRolePostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "scopes_permissions")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRolePostRequest struct {

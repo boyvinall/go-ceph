@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ApiClusterUserExportPostRequest{}
 // ApiClusterUserExportPostRequest struct for ApiClusterUserExportPostRequest
 type ApiClusterUserExportPostRequest struct {
 	Entities string `json:"entities"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiClusterUserExportPostRequest ApiClusterUserExportPostRequest
@@ -79,6 +79,11 @@ func (o ApiClusterUserExportPostRequest) MarshalJSON() ([]byte, error) {
 func (o ApiClusterUserExportPostRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["entities"] = o.Entities
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ApiClusterUserExportPostRequest) UnmarshalJSON(data []byte) (err error)
 
 	varApiClusterUserExportPostRequest := _ApiClusterUserExportPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiClusterUserExportPostRequest)
+	err = json.Unmarshal(data, &varApiClusterUserExportPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiClusterUserExportPostRequest(varApiClusterUserExportPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "entities")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

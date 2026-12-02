@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type ApiNvmeofSubsystemPostRequest struct {
 	MaxNamespaces *int32 `json:"max_namespaces,omitempty"`
 	// NVMeoF subsystem NQN
 	Nqn string `json:"nqn"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiNvmeofSubsystemPostRequest ApiNvmeofSubsystemPostRequest
@@ -186,6 +186,11 @@ func (o ApiNvmeofSubsystemPostRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["max_namespaces"] = o.MaxNamespaces
 	}
 	toSerialize["nqn"] = o.Nqn
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *ApiNvmeofSubsystemPostRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiNvmeofSubsystemPostRequest := _ApiNvmeofSubsystemPostRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiNvmeofSubsystemPostRequest)
+	err = json.Unmarshal(data, &varApiNvmeofSubsystemPostRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiNvmeofSubsystemPostRequest(varApiNvmeofSubsystemPostRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enable_ha")
+		delete(additionalProperties, "gw_group")
+		delete(additionalProperties, "max_namespaces")
+		delete(additionalProperties, "nqn")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

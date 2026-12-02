@@ -31,7 +31,10 @@ type ApiRgwDaemonGet200ResponseInner struct {
 	ZoneName *string `json:"zone_name,omitempty"`
 	// Zone Group
 	ZonegroupName *string `json:"zonegroup_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiRgwDaemonGet200ResponseInner ApiRgwDaemonGet200ResponseInner
 
 // NewApiRgwDaemonGet200ResponseInner instantiates a new ApiRgwDaemonGet200ResponseInner object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o ApiRgwDaemonGet200ResponseInner) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.ZonegroupName) {
 		toSerialize["zonegroup_name"] = o.ZonegroupName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiRgwDaemonGet200ResponseInner) UnmarshalJSON(data []byte) (err error) {
+	varApiRgwDaemonGet200ResponseInner := _ApiRgwDaemonGet200ResponseInner{}
+
+	err = json.Unmarshal(data, &varApiRgwDaemonGet200ResponseInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiRgwDaemonGet200ResponseInner(varApiRgwDaemonGet200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "port")
+		delete(additionalProperties, "server_hostname")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "zone_name")
+		delete(additionalProperties, "zonegroup_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiRgwDaemonGet200ResponseInner struct {

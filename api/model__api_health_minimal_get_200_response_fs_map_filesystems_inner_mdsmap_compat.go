@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat struct {
 	Incompat string `json:"incompat"`
 	// 
 	RoCompat string `json:"ro_compat"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat
@@ -136,6 +136,11 @@ func (o ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat) ToMap()
 	toSerialize["compat"] = o.Compat
 	toSerialize["incompat"] = o.Incompat
 	toSerialize["ro_compat"] = o.RoCompat
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat) Unmars
 
 	varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat := _ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat)
+	err = json.Unmarshal(data, &varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat(varApiHealthMinimalGet200ResponseFsMapFilesystemsInnerMdsmapCompat)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "compat")
+		delete(additionalProperties, "incompat")
+		delete(additionalProperties, "ro_compat")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

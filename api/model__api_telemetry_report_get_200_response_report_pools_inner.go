@@ -12,7 +12,6 @@ package ceph
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -43,6 +42,7 @@ type ApiTelemetryReportGet200ResponseReportPoolsInner struct {
 	TargetMaxObjects int32 `json:"target_max_objects"`
 	// 
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiTelemetryReportGet200ResponseReportPoolsInner ApiTelemetryReportGet200ResponseReportPoolsInner
@@ -360,6 +360,11 @@ func (o ApiTelemetryReportGet200ResponseReportPoolsInner) ToMap() (map[string]in
 	toSerialize["target_max_bytes"] = o.TargetMaxBytes
 	toSerialize["target_max_objects"] = o.TargetMaxObjects
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -397,15 +402,30 @@ func (o *ApiTelemetryReportGet200ResponseReportPoolsInner) UnmarshalJSON(data []
 
 	varApiTelemetryReportGet200ResponseReportPoolsInner := _ApiTelemetryReportGet200ResponseReportPoolsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiTelemetryReportGet200ResponseReportPoolsInner)
+	err = json.Unmarshal(data, &varApiTelemetryReportGet200ResponseReportPoolsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiTelemetryReportGet200ResponseReportPoolsInner(varApiTelemetryReportGet200ResponseReportPoolsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cache_mode")
+		delete(additionalProperties, "erasure_code_profile")
+		delete(additionalProperties, "min_size")
+		delete(additionalProperties, "pg_autoscale_mode")
+		delete(additionalProperties, "pg_num")
+		delete(additionalProperties, "pgp_num")
+		delete(additionalProperties, "pool")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "target_max_bytes")
+		delete(additionalProperties, "target_max_objects")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }
